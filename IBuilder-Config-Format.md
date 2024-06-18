@@ -40,8 +40,9 @@ See [IBuilder](https://github.com/Jake-Moore/KamiCommon/blob/master/spigot-utils
 ### Nbt
 - Type: Section
 - Default: None
-- Info: Each sub-key (user defined) is a nbt key (String) with a pair of sub-keys: `type` and `value`.
-  - sub-key.type can be one of the following: `String`, `Boolean`, `Byte`, `Short`, `Double`, `Integer`, `Long`, `Float`, `UUID`, `Byte Array`, `Int Array`, `Long Array`
+- Info: Each sub-key (anything) contains three sub-keys: `key`, `type` and `value`.
+  - sub-key.key is the NBT key (String) for this nbt pair
+  - sub-key.type can be one of the following: `STRING`, `BOOLEAN`, `BYTE`, `Short`, `Integer`, `Long`, `Float`, `Double, `UUID`, `Byte_Array`, `Int Array`, `Long Array`
   - sub-key.value can be whatever, but its format should match the type above (UUID being a String loaded as UUID)
 
 
