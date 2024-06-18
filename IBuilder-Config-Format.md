@@ -1,4 +1,3 @@
-# Configuration used when loading any IBuilder from a KamiConfig
 See [IBuilder](https://github.com/Jake-Moore/KamiCommon/blob/master/spigot-utils/src/main/java/com/kamikazejam/kamicommon/item/IBuilder.java) for details on this implementation.
 
 ## Configuration Keys
