@@ -5,7 +5,7 @@ See [IBuilder](https://github.com/Jake-Moore/KamiCommon/blob/master/spigot-utils
 - `material`
 
 **Additional Keys:**
-- `name`, `lore`, `amount`, `damage`, `enchantments`
+- `name`, `lore`, `amount`, `damage`, `enchantments`, `nbt`
 
 ## Key Breakdown
 ### Material
@@ -35,4 +35,17 @@ See [IBuilder](https://github.com/Jake-Moore/KamiCommon/blob/master/spigot-utils
 ### Enchantments
 - Type: Section
 - Default: None
-- Info: Each sub-key (user defined) should match an EnchantmendID, recommend using [XEnchantment](https://github.com/CryptoMorin/XSeries/blob/master/src/main/java/com/cryptomorin/xseries/XEnchantment.java) values
+- Info: Each sub-key (user defined) should match an EnchantmendID, recommend using [XEnchantment](https://github.com/CryptoMorin/XSeries/blob/master/src/main/java/com/cryptomorin/xseries/XEnchantment.java) values. The sub-key should have an Integer value for the level.
+
+### Nbt
+- Type: Section
+- Default: None
+- Info: Each sub-key (user defined) is a nbt key (String) with a pair of sub-keys: `type` and `value`.
+  - sub-key.type can be one of the following: `String`, `Boolean`, `Byte`, `Short`, `Double`, `Integer`, `Long`, `Float`, `UUID`, `Byte Array`, `Int Array`, `Long Array`
+  - sub-key.value can be whatever, but its format should match the type above (UUID being a String loaded as UUID)
+
+
+## Example Configuration
+```yml
+# test
+```
