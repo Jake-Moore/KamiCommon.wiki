@@ -42,11 +42,27 @@ See [IBuilder](https://github.com/Jake-Moore/KamiCommon/blob/master/spigot-utils
 - Default: None
 - Info: Each sub-key (anything) contains three sub-keys: `key`, `type` and `value`.
   - sub-key.key is the NBT key (String) for this nbt pair
-  - sub-key.type can be one of the following: `STRING`, `BOOLEAN`, `BYTE`, `Short`, `Integer`, `Long`, `Float`, `Double, `UUID`, `Byte_Array`, `Int Array`, `Long Array`
+  - sub-key.type can be one of the following: `String`, `Boolean`, `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double, `UUID`, `Byte_Array`, `Int Array`, `Long Array`
   - sub-key.value can be whatever, but its format should match the type above (UUID being a String loaded as UUID)
 
 
 ## Example Configuration
 ```yml
-# test
+testItem:
+  material: STONE_SWORD
+  name: "&cNa&ame"
+  lore:
+  - '&aA'
+  - "&bB"
+  - "&cC"
+  amount: 3
+  damage: 50
+  enchantments:
+    SHARPNESS: 2
+    UNBREAKING: 3
+  nbt:
+    a:
+      key: 'test_weapon'
+      type: String
+      value: 'weapon1'
 ```
