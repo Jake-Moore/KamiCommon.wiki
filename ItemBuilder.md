@@ -20,44 +20,51 @@ See [IBuilder](https://github.com/Jake-Moore/KamiCommon/blob/master/spigot-utils
 
 ### Configuration Keys
 **Required Keys:**
-- `material`
+- `material` or `materials`
 
 **Additional Keys:**
 - `name`, `lore`, `amount`, `damage`, `enchantments`, `nbt`
 
 ### Key Breakdown
 #### Material
+- Key: `material` or `materials`
 - Type: String
 - Info: A `Material` or `XMaterial` name, we recommend using [XMaterial](https://github.com/CryptoMorin/XSeries/blob/master/src/main/java/com/cryptomorin/xseries/XMaterial.java) names
   - When using `IAItemBuilder`, this string can be a namespaced-id (e.g. `itemsadder:custom_item`)
 
 #### Name
+- Key: `name`
 - Type: String
 - Default: null (MC uses default item name)
 - Info: Determines the name of the item, ampersand (&) color codes supported
 
 #### Lore
+- Key: `lore`
 - Type: String List
 - Default: null (MC adds no lore)
 - Info: Determines the lore of the item, ampersand (&) color codes supported
 
 #### Amount
+- Key: `amount`
 - Type: Integer
 - Default: 1
 - Info: How many of the item should be in the ItemStack (max = stack size of that material).
 
 #### Damage
+- Key: `damage`
 - Type: Integer
 - Default: 0
 - Info: >0 Applies that amount of damage to the ItemStack
   - For pre 1.13 servers you can either use an `XMaterial` name in the material field, or use this damage field with the color value.
 
 #### Enchantments
+- Key: `enchantments`
 - Type: Section
 - Default: None
 - Info: Each sub-key (user defined) should match an EnchantmendID, recommend using [XEnchantment](https://github.com/CryptoMorin/XSeries/blob/master/src/main/java/com/cryptomorin/xseries/XEnchantment.java) values. The sub-key value should be an integer for the level.
 
 #### Nbt
+- Key: `nbt`
 - Type: Section
 - Default: None
 - Info: Each sub-key (any name) contains three sub-keys: `key`, `type` and `value`.
