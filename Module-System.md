@@ -47,7 +47,7 @@ This method will create a new object using the empty constructor, and start the 
 This is perhaps the most important part of this wiki page. Set up is required in order to get the module configs to work properly.  
 This is the recommended layout for the packages containing your modules in your plugin:  
 
-![modules.png](modules.png)  
+<img width="107" alt="image" src="https://github.com/user-attachments/assets/4e023cdf-47fc-4455-993d-876de6bbef0f">
 
 Note that the module config is in the same package as the module itself, using the same class name, but with the `.yml` file extension.  
 Next, you need to override the `getModuleYmlPath()` method in `KamiPlugin` to tell the module system where your modules package is located.  
