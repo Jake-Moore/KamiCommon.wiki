@@ -1,6 +1,7 @@
 **⚠️ Usage ⚠️**  
 The configuration system is available as both standalone and spigot implementations.  
-The `standalone-utils` module contains the standalone implementations like `StandaloneConfig`, while the `spigot-utils` module contains spigot-specific implementations like `KamiConfig`.
+The `standalone-utils` module contains the standalone implementations like `StandaloneConfig`, while the `spigot-utils` module contains spigot-specific implementations like `KamiConfig`.  
+The difference is that spigot implementations load default configs from the plugin resources, while standalone implementations load from the jar resources.
 
 ## Abstraction
 Both the standalone and spigot implementations use the same abstract classes and interfaces to ensure consistency, as such using a `KamiConfig` should be no different from using a `StandaloneConfig`.  
