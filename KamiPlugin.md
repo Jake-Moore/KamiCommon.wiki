@@ -1,4 +1,4 @@
-### ⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️
+**⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️**
 
 `KamiPlugin` is an extension of `JavaPlugin` with additional methods to assist in development, and better integration within the KamiCommon ecosystem.  
 

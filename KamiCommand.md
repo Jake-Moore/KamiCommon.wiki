@@ -1,4 +1,4 @@
-### ⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️
+**⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️**
 
 KamiCommon provides a command system with parameters and requirements that are designed to be easy to use.  
 We would like to acknowledge [MassiveCraft's MassiveCore](https://gitlab.massivecraft.team/massivecraft/MassiveCore) plugin for the original source and inspiration for this system.  

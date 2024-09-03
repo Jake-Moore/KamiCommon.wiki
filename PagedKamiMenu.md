@@ -1,4 +1,4 @@
-### ⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️
+**⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️**
 
 `PagedKamiMenu` is the KamiCommon solution to paged menus.  
 It wraps `KamiMenu` while providing page-specific methods and callbacks.  

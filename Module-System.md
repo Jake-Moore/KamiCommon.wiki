@@ -1,4 +1,4 @@
-### ⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️
+**⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️****
 
 The module system in KamiCommon provides an abstract layer to create mini-plugins (called "modules") in your plugin.  
 These can be used for anything, including additional toggleable features, or to organize your code into one project instead of many.  
