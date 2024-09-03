@@ -1,4 +1,7 @@
-This wiki page will introduce a few GUI classes that are used in `KamiMenu` and/or `PagedKamiMenu`.
+### ⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️
+
+This wiki page will introduce a few GUI classes that are used in `KamiMenu` and/or `PagedKamiMenu`.  
+You should start here, then move onto the `KamiMenu` and `PagedKamiMenu` pages for more information.  
 
 ## MenuItem
 KamiCommon has a `MenuItem` class that contains information about a given item for slot(s) of a menu.  

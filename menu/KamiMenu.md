@@ -1,3 +1,5 @@
+### ⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️
+
 `KamiMenu` is the KamiCommon solution to menus.  
 It provides a simple way to create menus and listen to click callbacks.  
 **This feature is only available in the `spigot-jar` module of KamiCommon.**
