@@ -48,7 +48,7 @@ This is perhaps the most important part of this wiki page. Set up is required in
 This is the recommended layout for the packages containing your modules in your plugin:  
 
 <div style="text-align: center;">
-  <img width="107" alt="image" src="https://github.com/user-attachments/assets/4e023cdf-47fc-4455-993d-876de6bbef0f">
+  <img width="214" alt="image" src="https://github.com/user-attachments/assets/4e023cdf-47fc-4455-993d-876de6bbef0f">
 </div>
 
 Note that the module config is in the same package as the module itself, using the same class name, but with the `.yml` file extension.  
