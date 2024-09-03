@@ -1,4 +1,4 @@
-### ⚠️ Usage ⚠️
+**⚠️ Usage ⚠️**  
 The configuration system is available as both standalone and spigot implementations.  
 The `standalone-utils` module contains the standalone implementations like `StandaloneConfig`, while the `spigot-utils` module contains spigot-specific implementations like `KamiConfig`.
 
