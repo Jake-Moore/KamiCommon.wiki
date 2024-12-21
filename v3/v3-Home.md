@@ -1,4 +1,5 @@
-Welcome to the KamiCommon wiki!
+Welcome to the KamiCommon wiki!  
+These v3 docs are deprecated and will not receive updates, please refer to the [v4 homepage](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Home.md) for the latest information.
 
 ### Features
 - [ItemBuilder](https://github.com/Jake-Moore/KamiCommon/wiki/ItemBuilder)
