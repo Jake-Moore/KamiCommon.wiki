@@ -1,4 +1,9 @@
-**⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️**
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
+
+
+## **⚠️ Usage ⚠️**
+The gui/menu feature is only available in `spigot-jar`.
 
 `PagedKamiMenu` is the KamiCommon solution to paged menus.  
 It wraps `KamiMenu` while providing page-specific methods and callbacks.  

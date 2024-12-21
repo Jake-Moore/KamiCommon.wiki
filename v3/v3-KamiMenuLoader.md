@@ -1,4 +1,9 @@
-**⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️**
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
+
+
+## **⚠️ Usage ⚠️**
+The gui/menu feature is only available in `spigot-jar`.
 
 This wiki page will describe the format for loading a `KamiMenu` from a configuration file.  
 This loading process is dividing into a few classes with their respective responsibilities.  

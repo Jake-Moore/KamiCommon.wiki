@@ -1,4 +1,9 @@
-**⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️****
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
+
+
+## **⚠️ Usage ⚠️**
+This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`).
 
 The module system in KamiCommon provides an abstract layer to create mini-plugins (called "modules") in your plugin.  
 These can be used for anything, including additional toggleable features, or to organize your code into one project instead of many.  

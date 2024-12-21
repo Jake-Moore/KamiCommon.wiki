@@ -1,4 +1,9 @@
-**⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️**
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
+
+
+## **⚠️ Usage ⚠️**
+This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`).
 
 KamiCommon provides an abstract class called `IBuilder` for wrapping and managing properties of a bukkit `ItemStack`.  
 Many libraries in KamiCommon accept an `IBuilder` object as the item to be built. (see GUI system)  

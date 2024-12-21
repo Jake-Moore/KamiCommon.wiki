@@ -1,5 +1,11 @@
-**⚠️ The gui/menu feature is only available in `spigot-jar`. ⚠️**
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
 
+
+## **⚠️ Usage ⚠️**
+The gui/menu feature is only available in `spigot-jar`.
+
+## TLDR
 This wiki page will introduce a few GUI classes that are used in `KamiMenu` and/or `PagedKamiMenu`.  
 You should start here, then move onto the `KamiMenu` and `PagedKamiMenu` pages for more information.  
 

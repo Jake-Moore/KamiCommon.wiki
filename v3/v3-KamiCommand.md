@@ -1,4 +1,9 @@
-**⚠️ This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`). ⚠️**
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
+
+
+## **⚠️ Usage ⚠️**
+This feature is only available in `spigot-utils` and its inheritors (`spigot-jar`).
 
 KamiCommon provides a command system with parameters and requirements that are designed to be easy to use.  
 We would like to acknowledge [MassiveCraft's MassiveCore](https://gitlab.massivecraft.team/massivecraft/MassiveCore) plugin for the original source and inspiration for this system.  
