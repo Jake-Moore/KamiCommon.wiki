@@ -1,5 +1,7 @@
-Welcome to the KamiCommon wiki!  
-These v3 docs are deprecated and will not receive updates, please refer to the [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v3-v4-Getting-Started) for the latest documentation.
+## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
+See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
+
+## Welcome to the KamiCommon wiki!  
 
 ### Features
 - [ItemBuilder](https://github.com/Jake-Moore/KamiCommon/wiki/v3-ItemBuilder)
