@@ -37,4 +37,5 @@
 - [PaginatedMenu Additions](#paginatedmenu-additions)
 - [CachedConfig](#added-cachedconfig)
 - [New KamiPlugin APIs](#new-kamiplugin-apis)
+- [Miscellaneous API Additions](#miscellaneous-api-additions)
 - [Config Sequence Support](#config-sequence-support-️-read-only-️)

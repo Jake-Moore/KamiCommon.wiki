@@ -461,6 +461,9 @@ There is also a `com.kamikazejam.kamicommon.modules.config.CachedModuleConfig` w
     - In V4 `KamiPlugin` was made a config observer of its default config.yml automatically
     - This method is called whenever the primary plugin config is loaded or reloaded
     - It is optional, you do not have to override it or use it if you do not need to
+
+### Miscellaneous API Additions
+
 - `ItemUtil#isSimplySimilar(ItemStack, ItemStack)`
     - Util to compare two ItemStacks for basic similarity, details in the method javadoc
 
