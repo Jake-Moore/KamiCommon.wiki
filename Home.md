@@ -7,6 +7,6 @@ Please see the [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wik
 
 ## v3 API
 🚧 **Status: End of Life (EOL)** 🚧  
-For migrating to V4, please see the [V4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-migration) page.
+For migrating to V4, please see the [V4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-migration) page.  
 Please see the [V3 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Getting-Started) page.
 
