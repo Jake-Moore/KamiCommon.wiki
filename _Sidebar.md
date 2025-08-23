@@ -1,4 +1,4 @@
-[V5 API](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Getting-Started)
+[(LATEST) V5 API](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Getting-Started)
 
 [🚧 (EOL) 🚧 V4 API](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started)
 
