@@ -1,7 +1,3 @@
-## ❗ This Documentation is Outdated! It is recommended to use v4 with its documentation instead.
-See [V4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started) for more information.
-
-
 ## **⚠️ Usage ⚠️**  
 The configuration system is available as both standalone and spigot implementations.  
 The `standalone-utils` module contains the standalone implementations like `StandaloneConfig`, while the `spigot-utils` module contains spigot-specific implementations like `KamiConfig`.  

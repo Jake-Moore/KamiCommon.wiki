@@ -1,1 +1,1 @@
-## 🚧 Status: End of Life (EOL) 🚧 <br> ❗ This Documentation is Outdated! It is recommended to migrate to v5. <br> ➡️ Refer to the [V5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)
+## 🚧 Status: End of Life (EOL) 🚧 <br> ❗ This Documentation is Outdated! It is recommended to migrate to v5. <br> ➡️ Refer to the [v5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)

@@ -1,4 +1,4 @@
-### V3 Features
+### v3 Features 🚧 (EOL) 🚧
 - [ItemBuilder](https://github.com/Jake-Moore/KamiCommon/wiki/v3-ItemBuilder)
 - [GUI System Overview](https://github.com/Jake-Moore/KamiCommon/wiki/v3-GUI-System)
   - [KamiMenu](https://github.com/Jake-Moore/KamiCommon/wiki/v3-KamiMenu)
