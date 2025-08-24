@@ -1,0 +1,28 @@
+## KamiCommon v5 New APIs
+
+### Overview
+- [Welcome](#welcome-to-kamicommon-v5-)
+
+### Configuration System
+- [Configurable Classes](#kamicommon-configuration-classes)
+- [The Current Configurable Classes](#the-current-configurable-classes)
+- [Additional Changes](#additional-changes)
+
+### New APIs
+- [New CommandPaging API Methods](#new-commandpaging-api-methods)
+- [New API Methods](#new-api-methods)
+
+### Command System
+- [Command Permissions](#command-permissions)
+- [CommandContext](#commandcontext)
+- [Misc](#misc)
+
+### Feature System
+- [Feature System](#feature-system)
+- [Subsystem Abstraction](#subsystem-abstraction)
+- [Supplemental KamiConfigs for Subsystems](#supplemental-kamicommon-configs-for-subsystems)
+- [Required Set Up for Supplemental Subsystem Configs](#required-set-up-for-supplemental-subsystem-configs)
+
+### Menu System
+- [New PaginatedMenu Page Icon Options](#new-paginatedmenu-page-icon-options)
+- [New SimpleMenuOptions](#new-simplemenuoptions)
