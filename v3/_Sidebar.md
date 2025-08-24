@@ -11,6 +11,5 @@
 - [Config System](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Config-System)
 - [Module System](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Module-System)
 
-
-## v4 API
-[v4 Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started)
+## v4 API Migration
+- [v4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)
