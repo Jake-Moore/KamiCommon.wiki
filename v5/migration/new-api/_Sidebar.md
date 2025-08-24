@@ -20,7 +20,7 @@
 ### Feature System
 - [Feature System](#feature-system)
 - [Subsystem Abstraction](#subsystem-abstraction)
-- [Supplemental KamiConfigs for Subsystems](#supplemental-kamicommon-configs-for-subsystems)
+- [Supplemental KamiConfigs for Subsystems](#supplemental-kamiconfigs-for-subsystems)
 - [Required Set Up for Supplemental Subsystem Configs](#required-set-up-for-supplemental-subsystem-configs)
 
 ### Menu System
