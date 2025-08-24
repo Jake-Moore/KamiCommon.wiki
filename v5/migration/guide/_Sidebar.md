@@ -14,10 +14,10 @@
 
 ### Breaking Changes
 - [Redis Changes](#️-breaking-redis-changes)
-- [KamiConfig Changes](#️-breaking-kamicommon-config-changes)
+- [KamiConfig Changes](#️-breaking-kamiconfig-changes)
 - [Command System Paging Changes](#️-breaking-command-system-paging-changes)
 - [Menu Framework Changes](#️-breaking-menu-framework-changes)
-- [KamiCommand Changes](#️-breaking-kamicommon-command-changes)
+- [KamiCommand Changes](#️-breaking-kamicommand-changes)
 - [ConfigObserver Changes](#️-breaking-configobserver-changes)
 - [CachedConfig Changes](#️-breaking-cachedconfig-changes)
 - [AbstractSubsystem Abstraction Changes](#️-breaking-changes-from-abstractsubsystem-abstraction)

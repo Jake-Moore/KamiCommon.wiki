@@ -104,7 +104,7 @@ In v4 the following classes and methods were deprecated, and have now been remov
   - **REMOVED:** `publishRaw(String channel, String message, boolean sync)`
     - **USE:** `publish(String channel, String message, boolean sync)`
 
-## ⚠️ BREAKING KamiConfig Changes - Updated Default Options
+## ⚠️ BREAKING KamiConfig Changes
 
 Changes include updated constructors and better control over how and when KamiConfig applies defaults from your defaultsStream (i.e. jar resource).
 
