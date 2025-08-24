@@ -6,8 +6,8 @@
 - [Getting Started](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started)
 - [Migrating From v3](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)
 
-**Migration Recommendations**
+**Note**: For comprehensive feature documentation, refer to the [v3 Getting Started Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Getting-Started).
+
+## Migration Guides
 - **v3 → v4**: [v4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)
 - **v4 → v5**: [v5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)
-
-**Note**: For comprehensive feature documentation, refer to the [v3 Getting Started Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Getting-Started).
