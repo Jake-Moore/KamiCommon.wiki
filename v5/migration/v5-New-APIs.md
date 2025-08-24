@@ -9,26 +9,41 @@ This guide will help you learn about the **new** features and APIs introduced in
 In v5, certain hard coded KamiCommon properties were moved to configurable static sub-classes.  
 Each configurable class is annotated with the new `com.kamikazejam.kamicommon.configuration.Configurable` annotation for easier identification and detection.  
   
-### These classes are:
+### The current configurable classes
+
+`KamiCommand.Config`
+- Provides configurable options to previous hard-coded strings, color codes, and other properties used by the `KamiCommand` system.
+- The `errorColor` and `errorParamColor` are also used internally to apply consistent color formatting to the error messages from the default Types (`com.kamikazejam.kamicommon.command.type.Type`)
+
+`KamiCommandHelp.Config`
+- Provides configurable options for the help command chat output, including title format and colors.
+
+`CommandPaging.Config`
+- Provides configurable options for pagination titles, formatting, and page navigation error messages.
+
 `TypeAbstractChoice.Config`
+- Provides configurable options for error messages used by the abstract choice logic.
 - Configurable properties were directly converted from the previous v4 static variables on `TypeAbstractChoice`
-- ADDED: Getters and Setters for each variable for configuration
+
+`MenuIcon.Config`
+- Provies configurable options for the default `IBuilder` used in the filler icon.
+
+`PaginatedMenuOptions.Config`
+- Provides configurable options for paginated menu title format, next/previous page icons, and next/previous inactive icons and corresponding messages.
+
+`OneClickMenuOptions.Config`
+- Provides configurable options for the default behavior (if filler icons should count as the one and only allowed click)
+
+`PaginatedMenuLoader.Config`
+- Provides configurable options for the default pagination layout used when none is specified.
+
+`Txt.Config`
+- Provides the global configuration options for the `Txt` utility class.
+- Configuration options include the line length of titleized titles, the title padding character, title format, and title colors
 
 ### Additional Changes:
 The v4 class: `com.kamikazejam.kamicommon.command.Lang` was removed, and replaced with `com.kamikazejam.kamicommon.command.KamiCommand.Config`
 - The same messages are available, but under different static **getters and setters**
-
-TODO - document KamiCommand.Config options, mentioning what they do and how the color code ones were updated across all command classes to improve uniformity and consistency
-
-TODO - @Configurable
-TODO - TypeAbstractChoice.Config
-TODO - Txt.Config
-TODO - CommandPaging.Config
-TODO - PaginatedMenuLoader.Config
-TODO - OneClickMenuOptions.Config
-TODO - PaginatedMenuOptions.Config
-
-TODO - the rest of the @Configurable classes
 
 ## New CommandPaging API Methods
 Pagination Methods for Commands, located in `Txt` were reworked into a dedicated class:  
@@ -104,13 +119,18 @@ There are also some methods added to each specific subsystem class:
     - Fetch the dedicated data folder for this feature.
 
 ## Supplemental KamiConfigs for Subsystems
-TODO - AbstractSubsystem.getSupplementalConfigResource
-
+Added the following Config Constructors that aim to automatically create a config with defaults supplied by a Subsystem resource file.  
+These constructors **REQUIRE ADDITIONAL SET UP** to be fully functional (see below).
 - ADDED: `KamiConfig(AbstractSubsystem<?,?>, File)`
-  - REQUIRES: TODO
-``- ADDED: `KamiConfig(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
-  - REQUIRES: TODO
-``- TODO
+- ADDED: `KamiConfig(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
+- ADDED: `KamiConfigExt(AbstractSubsystem<?,?>, File)`
+- ADDED: `KamiConfigExt(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
+
+Required Set Up for Supplemental Subsystem Configs:
+1. Each of your Subsystem implementations that uses these constructors **MUST** override `AbstractSubsystem#getSupplementalConfigResource` (see javadoc).
+
+When overridden, that method tells the config constructor where to find a given resource file in the jar, which is required for the config to be created with defaults.  
+If defaults are not required and you wish to skip this set up, you must supply `null` to the constructor's `Supplier<InputStream>` parameter.
 
 ## New Menu Options
 ### New PaginatedMenu Page Icon Options
