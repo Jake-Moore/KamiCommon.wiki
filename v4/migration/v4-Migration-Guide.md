@@ -458,7 +458,7 @@ There is also a `com.kamikazejam.kamicommon.modules.config.CachedModuleConfig` w
 - `KamiPlugin#registerConfigObserver(ConfigObserver, KamiConfig)`
     - Util method that calls `KamiConfig#registerObserver` on the provided config, with the provided observer
 - `KamiPlugin#onConfigLoaded(KamiConfig)`
-    - In V4 `KamiPlugin` was made a config observer of its default config.yml automatically
+    - In v4 `KamiPlugin` was made a config observer of its default config.yml automatically
     - This method is called whenever the primary plugin config is loaded or reloaded
     - It is optional, you do not have to override it or use it if you do not need to
 

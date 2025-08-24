@@ -1,19 +1,19 @@
-### v4 Features 🚧 (Pre-Release - EOL) 🚧
+### v4 Branch 🚧 (Pre-Release - EOL) 🚧
 
-**⚠️ IMPORTANT: V4 was a temporary version that never exited the pre-release phase. Documentation for V4 was never completed. V5 is the next Major version and migration to V5 is highly recommended for continued support and new features.**
+**⚠️ IMPORTANT: v4 was a temporary version that never exited the pre-release phase. Documentation for v4 was never completed. v5 is the next Major version and migration to v5 is highly recommended for continued support and new features.**
 
-## For V4 Users
+## For v4 Users
 
-If you are currently using V4 or need to migrate from V3 to V4:
+If you are currently using v4 or need to migrate from v3 to v4:
 
-1. **Refer to the [V3 Getting Started Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Getting-Started)** for comprehensive feature documentation
-2. **Apply the [V4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)** to understand the changes from V3 to V4
-3. **[Consider migrating directly to V5](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)** if possible, as V4 is no longer actively maintained
+1. **Refer to the [v3 Getting Started Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Getting-Started)** for comprehensive feature documentation
+2. **Apply the [v4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)** to understand the changes from v3 to v4
+3. **[Consider migrating to v5](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)** if possible, as v4 is no longer actively maintained
 
-## V4 Features (Incomplete)
+## v4 Features
 
-The following features were completed in V4 but documentation is unavailable.  
-Enhanced documentation for these systems is available in the V5 docs.
+The following features were completed in v4 but documentation is unavailable.  
+Enhanced documentation for these systems is available in the v5 docs.
 
 - Enhanced Menu System (renamed from GUI System)
 - Improved Command Framework
@@ -24,7 +24,7 @@ Enhanced documentation for these systems is available in the V5 docs.
 
 ## Migration Path
 
-- **V3 → V4**: Use the [V4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)
-- **V4 → V5**: Use the [V5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)
+- **v3 → v4**: Use the [v4 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Migration-Guide)
+- **v4 → v5**: Use the [v5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide)
 
-> **Note:** V4 users are strongly encouraged to migrate to V5 for continued support and new features.
+> **Note:** v4 users are strongly encouraged to migrate to v5 for continued support and new features.
