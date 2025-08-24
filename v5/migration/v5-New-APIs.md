@@ -6,150 +6,176 @@ This guide will help you learn about the **new** features and APIs introduced in
 > **Note:** This is not a summary of v5 changes. If you are looking for a summary of changes, please refer to the [v5 Changes Summary](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Changes-Summary).
 
 ## KamiCommon Configuration Classes
-In v5, certain hard coded KamiCommon properties were moved to configurable static sub-classes.  
-Each configurable class is annotated with the new `com.kamikazejam.kamicommon.configuration.Configurable` annotation for easier identification and detection.  
-  
-### The current configurable classes
 
-`KamiCommand.Config`
+In v5, certain hard coded KamiCommon properties were moved to configurable static sub-classes.  
+Each configurable class is annotated with the new `com.kamikazejam.kamicommon.configuration.Configurable` annotation for easier identification and detection.
+
+### The Current Configurable Classes
+
+**`KamiCommand.Config`**
 - Provides configurable options to previous hard-coded strings, color codes, and other properties used by the `KamiCommand` system.
 - The `errorColor` and `errorParamColor` are also used internally to apply consistent color formatting to the error messages from the default Types (`com.kamikazejam.kamicommon.command.type.Type`)
 
-`KamiCommandHelp.Config`
+**`KamiCommandHelp.Config`**
 - Provides configurable options for the help command chat output, including title format and colors.
 
-`CommandPaging.Config`
+**`CommandPaging.Config`**
 - Provides configurable options for pagination titles, formatting, and page navigation error messages.
 
-`TypeAbstractChoice.Config`
+**`TypeAbstractChoice.Config`**
 - Provides configurable options for error messages used by the abstract choice logic.
 - Configurable properties were directly converted from the previous v4 static variables on `TypeAbstractChoice`
 
-`MenuIcon.Config`
-- Provies configurable options for the default `IBuilder` used in the filler icon.
+**`MenuIcon.Config`**
+- Provides configurable options for the default `IBuilder` used in the filler icon.
 
-`PaginatedMenuOptions.Config`
+**`PaginatedMenuOptions.Config`**
 - Provides configurable options for paginated menu title format, next/previous page icons, and next/previous inactive icons and corresponding messages.
 
-`OneClickMenuOptions.Config`
+**`OneClickMenuOptions.Config`**
 - Provides configurable options for the default behavior (if filler icons should count as the one and only allowed click)
 
-`PaginatedMenuLoader.Config`
+**`PaginatedMenuLoader.Config`**
 - Provides configurable options for the default pagination layout used when none is specified.
 
-`Txt.Config`
+**`Txt.Config`**
 - Provides the global configuration options for the `Txt` utility class.
 - Configuration options include the line length of titleized titles, the title padding character, title format, and title colors
 
-### Additional Changes:
+### Additional Changes
+
 The v4 class: `com.kamikazejam.kamicommon.command.Lang` was removed, and replaced with `com.kamikazejam.kamicommon.command.KamiCommand.Config`
 - The same messages are available, but under different static **getters and setters**
 
 ## New CommandPaging API Methods
-Pagination Methods for Commands, located in `Txt` were reworked into a dedicated class:  
+
+Pagination Methods for Commands, located in `Txt` were reworked into a dedicated class:
+
 > `com.kamikazejam.kamicommon.command.util.CommandPaging`
 
 The New APIs are:
-- ADDED: static access to `CommandPage.PAGEHEIGHT_PLAYER`
-- ADDED: static access to `CommandPage.PAGEHEIGHT_CONSOLE`
-- ADDED: `CommandPaging.titleizedPageTitle(KamiCommand command, String title, int pageNum, int pageCount)` (see javadoc)
-- ADDED: `CommandPaging.getPage(KamiCommand command, List<KMessageSingle> lines, int pageNum, String title)` (see javadoc)
-- ADDED: `CommandPaging.getPage(KamiCommand command, List<KMessageSingle> lines, int pageNum, String title, int pageheight)` (see javadoc)
+
+- **ADDED:** static access to `CommandPage.PAGEHEIGHT_PLAYER`
+- **ADDED:** static access to `CommandPage.PAGEHEIGHT_CONSOLE`
+- **ADDED:** `CommandPaging.titleizedPageTitle(KamiCommand command, String title, int pageNum, int pageCount)` (see javadoc)
+- **ADDED:** `CommandPaging.getPage(KamiCommand command, List<KMessageSingle> lines, int pageNum, String title)` (see javadoc)
+- **ADDED:** `CommandPaging.getPage(KamiCommand command, List<KMessageSingle> lines, int pageNum, String title, int pageheight)` (see javadoc)
 
 ## New API Methods
-- ADDED: `Txt.getItemName(@Nullable ItemStack itemStack, String defaultName)`
+
+- **ADDED:** `Txt.getItemName(@Nullable ItemStack itemStack, String defaultName)`
     - Overload of `Txt.getItemName(@Nullable ItemStack itemStack)` allowing a custom default name to be supplied, which is used if the item is invalid or does not have a custom display name.
-- ADDED: `Txt.titleizedPageTitle(String title, int pageNum, int pageCount, List<String> args)`
-- ADDED: `ObservableConfig.unregisterConfigObservers()` (see javadoc)
-- ADDED: `PaginatedMenuLoader.loadMenu(ConfigurationSection, String key, @Nullable PaginationLayout)`
-- ADDED: `PaginatedMenuLoader.loadMenu(ConfigurationSection, @Nullable PaginationLayout)`
-- ADDED: `OneClickMenu.Builder.build(Player, MenuClick<OneClickMenu>)`
-  - Provides an alternate way of building a `OneClickMenu`, using the `MenuClick` interface instead of a `MenuClickTransform`.
+- **ADDED:** `Txt.titleizedPageTitle(String title, int pageNum, int pageCount, List<String> args)`
+- **ADDED:** `ObservableConfig.unregisterConfigObservers()` (see javadoc)
+- **ADDED:** `PaginatedMenuLoader.loadMenu(ConfigurationSection, String key, @Nullable PaginationLayout)`
+- **ADDED:** `PaginatedMenuLoader.loadMenu(ConfigurationSection, @Nullable PaginationLayout)`
+- **ADDED:** `OneClickMenu.Builder.build(Player, MenuClick<OneClickMenu>)`
+    - Provides an alternate way of building a `OneClickMenu`, using the `MenuClick` interface instead of a `MenuClickTransform`.
 
 ## KamiCommand System
+
 ### Command Permissions!
+
 KamiCommon is a Paper Spigot API, but the commands system in KamiCommon never made good use of paper command APIs.  
 v5 introduces a new permission system for commands, granting greater control over command tab completions and execution via Paper and its use of the Brigadier command system!
-- ADDED: `KamiCommand.setBukkitCommandPermission(@NUllable String permission)` (see javadoc)
-- ADDED: `KamiCommand.getBukkitCommandPermission()`
+
+- **ADDED:** `KamiCommand.setBukkitCommandPermission(@Nullable String permission)` (see javadoc)
+- **ADDED:** `KamiCommand.getBukkitCommandPermission()`
 
 ## CommandContext
+
 v5 preserves the command label provided by the `CommandExecutor`, and stores it in the `CommandContext`.  
-This is used internally for label passthrough on command suggestions, but it is accessible to all via:  
-- ADDED: `CommandContext.getLabel()`
+This is used internally for label passthrough on command suggestions, but it is accessible to all via:
+
+- **ADDED:** `CommandContext.getLabel()`
 
 ### Misc
+
 Added various utility methods to recreate the current command string (called the 'command line').  
-Added various utility methods to create clickable components for suggesting completed commands.  
-- ADDED: `KamiCommand#getSuggestionClickable`
-- ADDED: `KamiCommand#getSuggestionCommandLine`
-- ADDED: `KamiCommand#getHelpClickable`
-- ADDED: `KamiCommand#getHelpCommandLine`
-- ADDED: `KamiCommand#getCurrentTemplateChain`
-- ADDED: `KamiCommand#getCurrentTemplateUsage`
-- ADDED: `KamiCommand#getCurrentCommandLine`
-- ADDED: `KamiCommand#getFullTemplate` (replaces `#getTemplate`)
+Added various utility methods to create clickable components for suggesting completed commands.
+
+- **ADDED:** `KamiCommand#getSuggestionClickable`
+- **ADDED:** `KamiCommand#getSuggestionCommandLine`
+- **ADDED:** `KamiCommand#getHelpClickable`
+- **ADDED:** `KamiCommand#getHelpCommandLine`
+- **ADDED:** `KamiCommand#getCurrentTemplateChain`
+- **ADDED:** `KamiCommand#getCurrentTemplateUsage`
+- **ADDED:** `KamiCommand#getCurrentCommandLine`
+- **ADDED:** `KamiCommand#getFullTemplate` (replaces `#getTemplate`)
 
 ## Feature System
+
 v5 introduces a new `Feature` system, which is an alternate to `Module`, for systems that need to be always-enabled.  
-It is built ontop of the new Subsystem abstraction, which centralizes the common functionality of `Module` and `Feature`.  
+It is built on top of the new Subsystem abstraction, which centralizes the common functionality of `Module` and `Feature`.
 
 While `Module` allows server admins to toggle them on/off, `Feature` is for systems that should always be active.  
-`Feature` is an abstract class that extends `AbstractSubsystem`, and can be registered in similar ways to `Module`.  
-- ADDED: `com.kamikazejam.kamicommon.subsystem.feature.Feature`
-- ADDED: `com.kamikazejam.kamicommon.subsystem.feature.FeatureConfig`
-- ADDED: `com.kamikazejam.kamicommon.subsystem.feature.FeatureManager`
+`Feature` is an abstract class that extends `AbstractSubsystem`, and can be registered in similar ways to `Module`.
+
+- **ADDED:** `com.kamikazejam.kamicommon.subsystem.feature.Feature`
+- **ADDED:** `com.kamikazejam.kamicommon.subsystem.feature.FeatureConfig`
+- **ADDED:** `com.kamikazejam.kamicommon.subsystem.feature.FeatureManager`
 
 Create and register features like you would modules.  
 Just swap the methods to the version with 'feature' instead of 'module' in the name.
 
 ### Subsystem Abstraction
+
 The new `AbstractSubsystem` class is the base for both `Module` and `Feature`, it adds some new APIs:
-- ADDED: `AbstractSubsystem#getConfigFileDestination()`
+
+- **ADDED:** `AbstractSubsystem#getConfigFileDestination()`
     - Fetch the file destination for the subsystem's config file.
     - Can be changed with an override in your own subsystem (module/feature) class.
-- ADDED: `getConfigResourcePath()`
-    - Fetch the resource patch where the subsystem config is expected to be found in the jar.
+- **ADDED:** `getConfigResourcePath()`
+    - Fetch the resource path where the subsystem config is expected to be found in the jar.
     - Can be changed with an override in your own subsystem (module/feature) class.
 
 There are also some methods added to each specific subsystem class:
-- ADDED: `Module#getModuleDataFolder()`
+
+- **ADDED:** `Module#getModuleDataFolder()`
     - Fetch the dedicated data folder for this module.
-- ADDED: `Feature#getFeatureDataFolder()`
+- **ADDED:** `Feature#getFeatureDataFolder()`
     - Fetch the dedicated data folder for this feature.
 
 ## Supplemental KamiConfigs for Subsystems
+
 Added the following Config Constructors that aim to automatically create a config with defaults supplied by a Subsystem resource file.  
 These constructors **REQUIRE ADDITIONAL SET UP** to be fully functional (see below).
-- ADDED: `KamiConfig(AbstractSubsystem<?,?>, File)`
-- ADDED: `KamiConfig(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
-- ADDED: `KamiConfigExt(AbstractSubsystem<?,?>, File)`
-- ADDED: `KamiConfigExt(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
 
-Required Set Up for Supplemental Subsystem Configs:
+- **ADDED:** `KamiConfig(AbstractSubsystem<?,?>, File)`
+- **ADDED:** `KamiConfig(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
+- **ADDED:** `KamiConfigExt(AbstractSubsystem<?,?>, File)`
+- **ADDED:** `KamiConfigExt(AbstractSubsystem<?,?>, File, @Nullable Supplier<InputStream>)`
+
+### Required Set Up for Supplemental Subsystem Configs
+
 1. Each of your Subsystem implementations that uses these constructors **MUST** override `AbstractSubsystem#getSupplementalConfigResource` (see javadoc).
 
 When overridden, that method tells the config constructor where to find a given resource file in the jar, which is required for the config to be created with defaults.  
 If defaults are not required and you wish to skip this set up, you must supply `null` to the constructor's `Supplier<InputStream>` parameter.
 
 ## New Menu Options
+
 ### New PaginatedMenu Page Icon Options
+
 New configurable options added to `PaginatedMenuOptions`:
-- ADDED: `#getNextPageInactiveIcon()` and `#setNextPageInactiveIcon(MenuIcon<PaginatedMenu>)`
-- ADDED: `#getPrevPageInactiveIcon()` and `#setPrevPageInactiveIcon(MenuIcon<PaginatedMenu>)`
-- ADDED: `#getNoNextPageIconMessage()` and `#setNoNextPageIconMessage(@Nullable String)` (null = disabled)
-- ADDED: `#getNoPrevPageIconMessage()` and `#setNoPrevPageIconMessage(@Nullable String)` (null = disabled)
+
+- **ADDED:** `#getNextPageInactiveIcon()` and `#setNextPageInactiveIcon(MenuIcon<PaginatedMenu>)`
+- **ADDED:** `#getPrevPageInactiveIcon()` and `#setPrevPageInactiveIcon(MenuIcon<PaginatedMenu>)`
+- **ADDED:** `#getNoNextPageIconMessage()` and `#setNoNextPageIconMessage(@Nullable String)` (null = disabled)
+- **ADDED:** `#getNoPrevPageIconMessage()` and `#setNoPrevPageIconMessage(@Nullable String)` (null = disabled)
 
 The new 'inactive' icons can be set (defaults to null) to show a specific icon in place of the normal next/prev icon, when there is no next/previous page.  
 This is useful if you'd like an icon to be present, instead of the current default behavior which is to hide the icon if there is no next/previous page.  
 The configurable messages are only used if they are set to non-null values, and apply to the click action of the Inactive Icon.
 
 ### New SimpleMenuOptions
+
 A class has been added for the `MenuOptions<M>` implementation for `SimpleMenu`:
+
 > `com.kamikazejam.kamicommon.menu.api.struct.simple.SimpleMenuOptions`
 
 This class was necessary in v5 due to the menu generic type changes, and to allow for future expansion of `SimpleMenu` options.
 
-
 ---
+
 > Last Updated: August 23, 2025, for commit 98a8f2be78fd7f3ebe5fad42b340989d54a4dfcf
