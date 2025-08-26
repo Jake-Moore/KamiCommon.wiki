@@ -53,6 +53,16 @@ These classes were renamed, and possibly relocated as well:
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.MenuOptions.MenuOptionsModification`
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.oneclick.OneClickMenuOptions.OneClickMenuOptionsModification`
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.paginated.PaginatedMenuOptions.PaginatedMenuOptionsModification`
+- **REMOVED Class:** `com.kamikazejam.kamicommon.nms.util.data.MaterialData` (from `spigot-nms`)
+    - Removal from prior deprecation, Migrate to `XMaterialData` instead.
+- **REMOVED Class:** `com.kamikazejam.kamicommon.nms.abstraction.event.EventManager` (from `spigot-nms`)
+    - Modules `spigot-utils` and `spigot-jar` are both affected, this API has been removed.
+- **REMOVED Class:** `com.kamikazejam.kamicommon.nms.provider.EventManagerProvider` (from `spigot-nms`)
+    - Modules `spigot-utils` and `spigot-jar` are both affected, this API has been removed.
+- **REMOVED:** Method `NmsAPI#getEventManager`
+    - The `EventManager` nms feature has been removed, so this method is no longer available
+- **REMOVED:** Method `NmsAPI#getEventManagerProvider`
+    - The `EventManager` nms feature has been removed, so this method is no longer available
 
 ## Removals (from prior deprecations)
 
