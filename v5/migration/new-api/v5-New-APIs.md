@@ -67,6 +67,7 @@ The New APIs are:
     - Overload of `Txt.getItemName(@Nullable ItemStack itemStack)` allowing a custom default name to be supplied, which is used if the item is invalid or does not have a custom display name.
 - **ADDED:** `Txt.titleizedPageTitle(String title, int pageNum, int pageCount, List<String> args)`
 - **ADDED:** `ObservableConfig.unregisterConfigObservers()` (see javadoc)
+- **ADDED:** `ObservableConfig.reloadObservableConfig()` (see javadoc)
 - **ADDED:** `PaginatedMenuLoader.loadMenu(ConfigurationSection, String key, @Nullable PaginationLayout)`
 - **ADDED:** `PaginatedMenuLoader.loadMenu(ConfigurationSection, @Nullable PaginationLayout)`
 - **ADDED:** `OneClickMenu.Builder.build(Player, MenuClick<OneClickMenu>)`
@@ -128,6 +129,9 @@ The new `AbstractSubsystem` class is the base for both `Module` and `Feature`, i
 - **ADDED:** `getConfigResourcePath()`
     - Fetch the resource path where the subsystem config is expected to be found in the jar.
     - Can be changed with an override in your own subsystem (module/feature) class.
+- **ADDED:** `AbstractSubsystem#registerReloadHook(ObservableConfig)`
+    - Register a reload hook so that when the subsystem config is reloaded, the provided `ObservableConfig` is also reloaded.
+    - This is useful for automatically reloading the config when the subsystem is reloaded.
 
 There are also some methods added to each specific subsystem class:
 
