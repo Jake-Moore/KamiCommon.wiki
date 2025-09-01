@@ -27,7 +27,7 @@ Each configurable class is annotated with the new `com.kamikazejam.kamicommon.co
 - Configurable properties were directly converted from the previous v4 static variables on `TypeAbstractChoice`
 
 **`MenuIcon.Config`**
-- Provides configurable options for the default `IBuilder` used in the filler icon.
+- Provides configurable options for the default `ItemBuilder` used in the filler icon.
 
 **`PaginatedMenuOptions.Config`**
 - Provides configurable options for paginated menu title format, next/previous page icons, and next/previous inactive icons and corresponding messages.
@@ -179,6 +179,18 @@ A class has been added for the `MenuOptions<M>` implementation for `SimpleMenu`:
 > `com.kamikazejam.kamicommon.menu.api.struct.simple.SimpleMenuOptions`
 
 This class was necessary in v5 due to the menu generic type changes, and to allow for future expansion of `SimpleMenu` options.
+
+## Updated ItemBuilder APIs
+The `ItemBuilder` class faced a rework in v5, and a few new classes and API methods were added for extendibility:
+- ADDED: `com.kamikazejam.kamicommon.configuration.loader.ItemTypeLoader`
+  - ADDED: `#loadType(ConfigurationSection section)`
+    - Loads an `XMaterial` from the provided configuration section.
+    - Supports both legacy Material-Data and modern Material names.
+  - ADDED: `#loadTypeByString(String materialString, @Nullable Integer data)`
+    - Loads an `XMaterial` from the provided material (in string form) and optional data value.
+    - Supports both legacy Material-Data and modern Material names.
+  - 
+
 
 ---
 
