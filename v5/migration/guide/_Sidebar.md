@@ -21,3 +21,7 @@
 - [ConfigObserver Changes](#️-breaking-configobserver-changes)
 - [CachedConfig Changes](#️-breaking-cachedconfig-changes)
 - [AbstractSubsystem Abstraction Changes](#️-breaking-changes-from-abstractsubsystem-abstraction)
+
+### Pre-Release Change Guides
+(Guides for changes made in pre-release versions within v5)
+- [v5.0.0-alpha.17](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide-alpha.17)

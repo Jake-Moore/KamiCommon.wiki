@@ -183,6 +183,104 @@ The new configuration system provides migration paths:
 - **IMPROVED:** Better organization of configurable options
 - **ENHANCED:** More flexible configuration management
 
+
+## ItemBuilder System Overhaul (alpha.17)
+
+### Prototype/Patch Architecture
+
+The `ItemBuilder` system has undergone a major architectural redesign inspired by Paper's Data Component API:
+
+- **REFACTORED:** `IBuilder` from abstract class to sealed interface `IBuilder<T extends IBuilder<T>>`
+- **ADDED:** Prototype/patch model with immutable prototype `ItemStack`
+- **REFACTORED:** `#getBase()` → `#getPrototype()` for clarity and immutability
+- **ADDED:** `#cloneWithNewPrototype(...)` methods for creating new instances with different prototypes
+- **REASON:** This change enables better type safety and follows modern API design patterns
+
+### Constructor Simplification
+
+The `ItemBuilder` constructors have been streamlined and rationalized:
+
+- **REMOVED:** `ItemBuilder()` parameterless constructor
+- **RELOCATED:** `ItemBuilder(ConfigurationSection)` → `ItemBuilder.load(ConfigurationSection)`
+- **REMOVED:** All constructors with `@Nullable OfflinePlayer` parameters
+- **REMOVED:** Legacy constructors for pre-1.13 data values
+- **REMOVED:** Convenience constructors (`ItemBuilder(XMaterial, int amount)`, etc.)
+- **NOTE:** All constructors now require a prototype `ItemStack` to establish the base item
+
+### Type Immutability
+
+Material and type changes are no longer supported after creation:
+
+- **REMOVED:** `#setMaterial(Material)`, `#setMaterial(XMaterial)`, `#setType(XMaterial)`, and `#setBase(ItemStack)`
+- **ADDED:** `#cloneWithNewPrototype(...)` methods as replacement for material changes
+- **REASON:** The prototype/patch model requires an immutable base to ensure consistency
+
+### API Modernization
+
+Various methods have been updated for consistency and modern Java conventions:
+
+- **REFACTORED:** `#getUnbreakable()` → `#isUnbreakable()` for boolean naming conventions
+- **REFACTORED:** `#addGlow(boolean glow)` → `#setGlow(boolean glow)` for clarity
+- **REFACTORED:** `short getDamage()` → `int getDamage()` and updated to refer to actual durability
+- **REFACTORED:** `List<ItemFlag> getItemFlags()` → `Set<XItemFlag> getItemFlags()`
+- **REFACTORED:** `#addEnchantment(XEnchantment, Integer)` → `#setEnchantment(XEnchantment, Integer)`
+- **REFACTORED:** `#addFlag(ItemFlag)` → `#addItemFlag(XItemFlag)`
+
+### NBT Integration Removal
+
+NBT handling has been removed from `ItemBuilder`:
+
+- **REMOVED:** `#getNbtData()` and `#loadNBT(ConfigurationSection)` methods
+- **NOTE:** NBT operations should now be performed after building the `ItemStack` using the transitive `NBT-API` dependency
+- **REASON:** Removed due to poor type safety and minimal user adoption
+
+### Configuration Integration Updates
+
+Configuration-related functionality has been reorganized:
+
+- **REMOVED:** `ConfigurationSection#setItemBuilder(String, IBuilder)` and `#getItemBuilder(String, IBuilder)`
+- **ADDED:** `ConfigurationSection#parseItemBuilder(String key)` for loading from config
+- **ADDED:** `ItemTypeLoader` class for handling item type loading from configuration
+- **IMPROVED:** Better separation between item building and configuration parsing
+
+### Menu System Integration
+
+Menu-related APIs have been updated to use the new `ItemBuilder` system:
+
+- **REFACTORED:** All `IPageIconsAccess` and `IMenuIconsAccess` methods now accept `ItemBuilder` instead of `IBuilder`
+- **REFACTORED:** `MenuIcon` class updated to use `ItemBuilder` throughout
+- **REFACTORED:** `MenuIconModifier` interfaces now **return** `ItemBuilder` objects instead of void modification
+- **NOTE:** The modifier interface change enables prototype switching when needed
+
+## Plugin Integration Removal
+
+### Dependency Cleanup
+
+Three major plugin integrations have been removed to reduce complexity:
+
+- **REMOVED:** Citizens Plugin API and soft dependency
+- **REMOVED:** ItemsAdder Plugin API and soft dependency
+- **REMOVED:** MythicMobs Plugin API and soft dependency
+- **REASON:** These integrations added maintenance overhead and were not widely used
+
+### API Removals
+
+The following integration-related APIs have been removed:
+
+- **REMOVED:** `IAItemBuilder` class for ItemsAdder integration
+- **REMOVED:** `AbstractSubsystem` integration callback methods (`#onItemsAdderLoaded()`, etc.)
+- **REMOVED:** `KamiPlugin` integration detection methods (`#hasItemsAdder()`, etc.)
+- **REMOVED:** All internal integration classes and managers
+
+### Migration Path
+
+For users who relied on these integrations:
+
+- **REPLACE:** Integration callbacks with direct Bukkit event listening
+- **REPLACE:** Plugin detection methods with direct plugin manager checks
+- **NOTE:** See `ItemBuilder` Javadoc for ItemsAdder integration recommendations
+
+
 ---
 
-> Last Updated: August 23, 2025, for commit 98a8f2be78fd7f3ebe5fad42b340989d54a4dfcf
+> Last Updated: August 23, 2025, for commit 4db891221c701430574a5de812a31c6005be6ca7

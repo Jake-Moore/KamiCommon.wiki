@@ -182,16 +182,27 @@ This class was necessary in v5 due to the menu generic type changes, and to allo
 
 ## Updated ItemBuilder APIs
 The `ItemBuilder` class faced a rework in v5, and a few new classes and API methods were added for extendibility:
-- ADDED: `com.kamikazejam.kamicommon.configuration.loader.ItemTypeLoader`
-  - ADDED: `#loadType(ConfigurationSection section)`
-    - Loads an `XMaterial` from the provided configuration section.
-    - Supports both legacy Material-Data and modern Material names.
-  - ADDED: `#loadTypeByString(String materialString, @Nullable Integer data)`
-    - Loads an `XMaterial` from the provided material (in string form) and optional data value.
-    - Supports both legacy Material-Data and modern Material names.
-  - 
+- **ADDED:** `com.kamikazejam.kamicommon.configuration.loader.ItemTypeLoader`
+    - **ADDED:** `#loadType(ConfigurationSection section)`
+        - Loads an `XMaterial` from the provided configuration section.
+        - Supports both legacy Material-Data and modern Material names.
+    - **ADDED:** `#loadTypeByString(String materialString, @Nullable Integer data)`
+        - Loads an `XMaterial` from the provided material (in string form) and optional data value.
+        - Supports both legacy Material-Data and modern Material names.
+- **ADDED:** Method `ConfigurationSection#parseItemBuilder(String key)`
+    - Parses an `ItemBuilder` from the provided configuration section key using the custom item format.
+    - See the implementation in `ItemBuilderLoader` for details
+- **ADDED:** Class `com.kamikazejam.kamicommon.item.ItemBuilderLoader`
+    - **ADDED:** `#load(ConfigurationSection section)`
+        - Loads an `ItemBuilder` from the provided configuration section key using the custom item format.
+        - Supports all the same keys as before, except the nbt section (which is no longer supported).
+        - See the javadoc and method implementation for details.
+    - **ADDED:** `#loadPatches(ItemStack prototype, ConfigurationSection section)`
+        - Loads only the patches (modifications) from the provided configuration section, applying them to a new `ItemBuilder` with the provided prototype `ItemStack`.
+        - This is equivalent to the `#load` method except that the material/type keys are ignored (since the prototype is already provided).
+        - See the javadoc and method implementation for details.
 
 
 ---
 
-> Last Updated: August 23, 2025, for commit 98a8f2be78fd7f3ebe5fad42b340989d54a4dfcf
+> Last Updated: August 23, 2025, for commit 4db891221c701430574a5de812a31c6005be6ca7
