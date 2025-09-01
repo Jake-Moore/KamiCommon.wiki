@@ -205,4 +205,4 @@ The `ItemBuilder` class faced a rework in v5, and a few new classes and API meth
 
 ---
 
-> Last Updated: August 23, 2025, for commit 4db891221c701430574a5de812a31c6005be6ca7
+> Last Updated: September 1, 2025, for commit 4db891221c701430574a5de812a31c6005be6ca7
