@@ -26,3 +26,6 @@
 ### Menu System
 - [New PaginatedMenu Page Icon Options](#new-paginatedmenu-page-icon-options)
 - [New SimpleMenuOptions](#new-simplemenuoptions)
+
+### ItemBuilder
+- [New ItemBuilder APIs](#updated-itembuilder-apis)
