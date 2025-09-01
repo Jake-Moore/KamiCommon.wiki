@@ -409,6 +409,18 @@ In v5, the `Module` class and supporting classes were reworked to be based on a 
     - Was used internally, but its logic was moved to `AbstractSubsystem#getConfigResourcePath()` and `AbstractSubsystem#getConfigFileDestination()`
     - No replacement is available
 
+### LoggerService Integration
+
+In v5, the `AbstractSubsystem` class was made into a `LoggerService`, which means it supports more advanced logging methods. Certain existing logging methods were removed, in favor of the default `LoggerService` methods:
+
+- **REMOVED:** `Module#log(String)` (use `#info(String)` instead)
+- **REMOVED:** `Module#warnWithTrace(String msg)`
+    - No direct replacement is available, however you can use `#warn(Throwable, String)` to log a warning AND a stack trace
+- **REMOVED:** `Module#errorWithTrace(String msg)`
+    - No direct replacement is available, however you can use `#error(Throwable, String)` to log an error AND a stack trace
+- **REMOVED:** `Module#registerConfigObserver(ConfigObserver, KamiConfig)`
+    - This was an alias of `KamiConfig#registerConfigObserver(ConfigObserver)`, use that method directly instead
+
 ## ⚠️ BREAKING IBuilder and ItemBuilder Changes
 Version `5.0.0-alpha.17` introduces breaking changes to the `IBuilder` interface and the `ItemBuilder` class.
 
@@ -566,18 +578,6 @@ These internal methods were also removed during the refactor:
 - **REMOVED:** Method `ModuleManager#onItemsAdderLoaded()`
 - **REMOVED:** Method `ModuleManager#onMythicMobsLoaded()`
 - **REMOVED:** Method `ModuleManager#onCitizensLoaded()`
-
-### LoggerService Integration
-
-In v5, the `AbstractSubsystem` class was made into a `LoggerService`, which means it supports more advanced logging methods. Certain existing logging methods were removed, in favor of the default `LoggerService` methods:
-
-- **REMOVED:** `Module#log(String)` (use `#info(String)` instead)
-- **REMOVED:** `Module#warnWithTrace(String msg)`
-    - No direct replacement is available, however you can use `#warn(Throwable, String)` to log a warning AND a stack trace
-- **REMOVED:** `Module#errorWithTrace(String msg)`
-    - No direct replacement is available, however you can use `#error(Throwable, String)` to log an error AND a stack trace
-- **REMOVED:** `Module#registerConfigObserver(ConfigObserver, KamiConfig)`
-    - This was an alias of `KamiConfig#registerConfigObserver(ConfigObserver)`, use that method directly instead
 
 ---
 

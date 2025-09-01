@@ -21,6 +21,10 @@
 - [ConfigObserver Changes](#️-breaking-configobserver-changes)
 - [CachedConfig Changes](#️-breaking-cachedconfig-changes)
 - [AbstractSubsystem Abstraction Changes](#️-breaking-changes-from-abstractsubsystem-abstraction)
+- [IBuilder & ItemBuilder Changes](#️-breaking-ibuilder-and-itembuilder-changes)
+    - [APIs Using IBuilder](#️-breaking-kamicommon-apis-that-consumed-ibuilder)
+- [MenuIconModifier Changes](#️-breaking-menuiconmodifier-interface-changes)
+- [Integration Removals](#️-breaking-integration-removals)
 
 ### Pre-Release Change Guides
 (Guides for changes made in pre-release versions within v5)
