@@ -196,4 +196,4 @@ These internal methods were also removed during the refactor:
 
 ---
 
-> Last Updated: September 1, 2025, for commit 4db891221c701430574a5de812a31c6005be6ca7
+> Last Updated: September 1, 2025, for commit a23c4493335e7e918479c3292e9a15afd1d80e4a

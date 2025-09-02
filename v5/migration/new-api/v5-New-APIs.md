@@ -42,6 +42,11 @@ Each configurable class is annotated with the new `com.kamikazejam.kamicommon.co
 - Provides the global configuration options for the `Txt` utility class.
 - Configuration options include the line length of titleized titles, the title padding character, title format, and title colors
 
+**`MenuIconLoader.Config`**
+- Provides configuration for the default hide-attributes behavior for all MenuIcons loaded via `MenuIconLoader`
+    - Use `MenuIconLoader.Config#setHideIconAttributes(boolean)` to change the default behavior.
+    - Use `MenuIconLoader.Config#isHideIconAttributes()` to check the current default behavior.
+
 ### Additional Changes
 
 The v4 class: `com.kamikazejam.kamicommon.command.Lang` was removed, and replaced with `com.kamikazejam.kamicommon.command.KamiCommand.Config`
@@ -205,4 +210,4 @@ The `ItemBuilder` class faced a rework in v5, and a few new classes and API meth
 
 ---
 
-> Last Updated: September 1, 2025, for commit 4db891221c701430574a5de812a31c6005be6ca7
+> Last Updated: September 1, 2025, for commit a23c4493335e7e918479c3292e9a15afd1d80e4a
