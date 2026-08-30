@@ -57,8 +57,9 @@ accessors carry a `Mini` suffix.
 
 ### Constructor Improvements
 
-Config constructors take a `@Nullable Supplier<InputStream>` instead of a boolean flag, and depend on
-`LoggerService` rather than `JavaPlugin`. `File` later became `ConfigSource`, so a config can be backed
+Config constructors take a `@Nullable Supplier<InputStream>` instead of a boolean flag. `KamiConfig`
+still takes a plugin or a subsystem; the class that swapped `JavaPlugin` for `LoggerService` is
+`YamlHandler`, the handler beneath it. `File` later became `ConfigSource`, so a config can be backed
 by an in-memory string.
 
 → [Configuration System](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Config-System)

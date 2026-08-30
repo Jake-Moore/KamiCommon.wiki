@@ -27,7 +27,7 @@ This guide will help you migrate your v5 project to `5.0.0-alpha.17`. Please rev
 - **REMOVED:** Method `ConfigurationSection#setItemBuilder(String key, IBuilder builder)`
     - This method was always an alias for `setItemStack(String key, ItemStack item)` and has been removed for clarity
     - Use `setItemStack(String key, ItemStack item)` instead after building your `ItemStack` with `ItemBuilder`
-- **REMOVED:** Method `ConfigurationSection#getItemBuilder(String key, IBuilder builder)`
+- **REMOVED:** Method `ConfigurationSection#getItemBuilder(String key)`
     - This method was always an alias that wrapped `getItemStack(String key)` into an `ItemBuilder` and has been removed for clarity
     - Use `new ItemBuilder(ItemStack)` instead with the `ItemStack` returned from `getItemStack(String key)`
 
@@ -39,12 +39,13 @@ These breaking changes implemented a similar prototype/patch model inside of `It
 
 **CONSTRUCTORS:** The constructors for `ItemBuilder` have been reworked and simplified:
 - **REMOVED:** `ItemBuilder()`
-    - You must now provide a prototype `ItemStack` when creating an `ItemBuilder` instance
+    - This was private in v4, so no consumer called it directly. You now construct from a prototype
+      `ItemStack`, an `XMaterial` or a `Material`
 - **RELOCATED:** `ItemBuilder(ConfigurationSection)`
     - Use static method `ItemBuilder.load(ConfigurationSection)` instead
 - **REMOVED:** `ItemBuilder(ConfigurationSection, @Nullable OfflinePlayer)`
     - `OfflinePlayer` param was being used to set the skull owner, this can be done on your own after building the `ItemBuilder`
-    - Use `ItemBuilder(ConfigurationSection).setSkullOwner(OfflinePlayer.getName())` instead
+    - Use `ItemBuilder.load(ConfigurationSection).setSkullOwner(OfflinePlayer.getName())` instead
 - **RELOCATED:** `ItemBuilder(XMaterial, ConfigurationSection)`
     - Use static method `ItemBuilder.load(XMaterial, ConfigurationSection)` instead
 - **REMOVED:** `ItemBuilder(XMaterial, ConfigurationSection, @Nullable OfflinePlayer)`
@@ -102,14 +103,15 @@ Efforts were made to keep the `ItemBuilder` class and its methods as close to ba
     - NBT will have to be added in code, or with your own config parsing
     - (This was removed due to its poor type safety, lack of flexibility, and minimal integration by users)
 - **REFACTORED:** `#getUnbreakable()` → `#isUnbreakable()`
-    - Renamed to follow Java boolean naming conventions
+    - Renamed to follow Java boolean naming conventions, and the return type changed from `TriState` to
+      `boolean`
 - **REFACTORED:** `#addGlow(boolean glow)` → `#setGlow(boolean glow)`
     - Renamed to to better reflect behavior, the `#addGlow()` method has no params, while this one does
 - **REMOVED:** Method `#loadTypes(ConfigurationSection)`
     - This internal method was removed completely, due to the prototype/patch model having an immutable prototype
     - Use the new `ItemTypeLoader` class to load item types from configuration sections instead
     - If mutation of the prototype is needed, use the `#cloneWithNewPrototype(...)` methods to create a new instance with the desired prototype
-- **REFACTORED:** `#addEnchantment(XEnchantment, Integer)` → `#setEnchantment(XEnchantment, Integer)`
+- **REFACTORED:** `#addEnchant(XEnchantment, int)` → `#setEnchantment(XEnchantment, int)`
     - Name better reflects behavior, enchantment level is being set, not added
 - **REFACTORED:** `#addEnchantments(Map<XEnchantment, Integer>)` → `#setEnchantments(Map<XEnchantment, Integer>)`
     - Name better reflects behavior, enchantment levels are being set, not added

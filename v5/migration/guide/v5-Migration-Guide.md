@@ -117,7 +117,7 @@ boolean verifyHandiness(BlockPlaceEvent e)     { return e.getHand() == Equipment
 - **REMOVED:** Method `ConfigurationSection#setItemBuilder(String key, IBuilder builder)`
     - This method was always an alias for `setItemStack(String key, ItemStack item)` and has been removed for clarity
     - Use `setItemStack(String key, ItemStack item)` instead after building your `ItemStack` with `ItemBuilder`
-- **REMOVED:** Method `ConfigurationSection#getItemBuilder(String key, IBuilder builder)`
+- **REMOVED:** Method `ConfigurationSection#getItemBuilder(String key)`
     - This method was always an alias that wrapped `getItemStack(String key)` into an `ItemBuilder` and has been removed for clarity
     - Use `new ItemBuilder(ItemStack)` instead with the `ItemStack` returned from `getItemStack(String key)`
 
@@ -226,7 +226,7 @@ Changes include updated constructors and better control over how and when KamiCo
 ### Constructor Changes for `AbstractYamlHandler`
 
 - **REFACTORED:** Constructor `AbstractYamlHandler(AbstractConfig, File)` → `AbstractYamlHandler(AbstractConfig, File, @Nullable Supplier<InputStream>)`
-    - v4 code using `new YamlHandler(config, file)` should be updated to `new YamlHandler(config, file, null)`
+    - v4 code using `new YamlHandlerStandalone(config, file)` should be updated to pass the supplier explicitly
 - **REMOVED:** Constructor `AbstractYamlHandler(AbstractConfig, File, String fileName)`
     - This functionality is no longer supported, the file name is derived from the `File` object passed in
 - **REFACTORED:** Method `#loadConfig(boolean addDefaults, @Nullable Supplier<InputStream>)` → `#loadConfig()`
@@ -249,11 +249,11 @@ These changes aim to remove the dependence on `JavaPlugin`, and require the defa
 
 ### Changes for `YamlHandlerStandalone` Class
 
-These changes aim to remove the dependence on `JavaPlugin`, and require the defaults stream to be passed into the constructor:
+This class never took a `JavaPlugin`. What changed is that it now requires a logger and the defaults stream up front:
 
-- **REMOVED:** Constructor `YamlHandler(AbstractConfig, File)`
-- **REMOVED:** Constructor `YamlHandler(AbstractConfig, File, String)`
-- **ADDED:** Constructor `YamlHandler(AbstractConfig, LoggerService, File, @Nullable Supplier<InputStream>)`
+- **REMOVED:** Constructor `YamlHandlerStandalone(AbstractConfig, File)`
+- **REMOVED:** Constructor `YamlHandlerStandalone(AbstractConfig, File, String)`
+- **ADDED:** Constructor `YamlHandlerStandalone(AbstractConfig, LoggerService, File, @Nullable Supplier<InputStream>)`
     - A dependence on `LoggerService` was added because we need logging functionality
 
 ### Changes for `AbstractConfig` Class
@@ -274,16 +274,16 @@ The following breaking changes were made to `Txt`:
 
 - **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, KamiCommand)`
     - **REPLACED with:** `CommandPaging.getPage(KamiCommand, List<VersionedComponent> lines, int pageNum, String title)`
-- **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, CommandSender, KamiCommand)`
+- **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, CommandSender, KamiCommand, List<String>)`
     - No direct replacement
 - **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, int, KamiCommand, List<String>)`
     - **REPLACED with:** `CommandPaging.getPage(KamiCommand, List<VersionedComponent> lines, int pageNum, String title, int pageheight)`
 - **REMOVED:** `Txt.getMessageEmpty()`
-    - **REPLACED with:** `CommandPaging.Config#noPagesMessage`
+    - **REPLACED with:** `CommandPaging.Config#noPagesMessageMini`
 - **REMOVED:** `getMessageInvalid(int)`
     - **REPLACED with:**
-        - `CommandPaging.Config#invalidPageMessage`
-        - `CommandPaging.Config#onlyOnePageMessage`
+        - `CommandPaging.Config#invalidPageMessageMini`
+        - `CommandPaging.Config#onlyOnePageMessageMini`
 - **REMOVED:** `Txt.titleizedPageTitle(String, int, int, KamiCommand, List<String>)`
     - **REPLACED with:** `CommandPaging.titleizedPageTitle(KamiCommand, String title, int pageNum, int pageCount)`
 - **REMOVED:** `Txt.getKamiCommandHelp()` (was unused, replace with your own construction of the `KamiCommandHelp` class)
@@ -336,9 +336,9 @@ These changes were to facilitate the restructuring of `MenuClick`, the following
 
 These changes mean that all menu click registration methods were updated:
 
-- **REFACTORED:** `IPageIconAccess#setMenuClick(String id, MenuClick click)` → `IPageIconAccess<M>#setMenuClick(String id, MenuClick<M> click)`
-- **REMOVED:** `IPageIconAccess#setMenuClick(String id, MenuClickPage click)` (replaced by `MenuClick<M>`)
-- **REMOVED:** `IPageIconAccess#setMenuClick(String id, MenuClickEvent click)` (replaced by `MenuClick<M>`)
+- **REFACTORED:** `IPageIconsAccess#setMenuClick(String id, MenuClick click)` → `IPageIconsAccess<M>#setMenuClick(String id, MenuClick<M> click)`
+- **REMOVED:** `IPageIconsAccess#setMenuClick(String id, MenuClickPage click)` (replaced by `MenuClick<M>`)
+- **REMOVED:** `IPageIconsAccess#setMenuClick(String id, MenuClickEvent click)` (replaced by `MenuClick<M>`)
 - **REFACTORED:** `IMenuIconsAccess#setMenuClick(String id, MenuClick click)` → `IMenuIconsAccess<M>#setMenuClick(String id, MenuClick<M> click)`
 - **REMOVED:** `IMenuIconsAccess#setMenuClick(String id, MenuClickPage click)` (replaced by `MenuClick<M>`)
 - **REMOVED:** `IMenuIconsAccess#setMenuClick(String id, MenuClickEvent click)` (replaced by `MenuClick<M>`)
@@ -400,7 +400,7 @@ A few minor (but BREAKING) changes were made to KamiCommand:
 - **REMOVED:** `#getTemplateWithArgs(CommandSender, String...)` and `#getTemplateWithArgs(CommandSender, List<String>)`
     - Internal reworks left this method unused, so it was removed. No direct replacement
 - **REMOVED:** `#getTemplateChain(boolean onlyFirstAlias, CommandSender sender)`
-    - **USE:** `#getTemplateChain(boolean onlyFirstAlias, boolean onlyOneSubAlias, CommandSender sender)` instead
+    - Both v4 overloads are gone; the surviving method is private. **USE:** `#getFullTemplate(...)`
 - **REMOVED:** `#getCommandLine(String... args)`
     - **USE:** `#getCommandLine(Iterable<String> args)` instead
 - **REMOVED:** static `KamiCommand.TEMPLATE_CORE`
@@ -454,11 +454,11 @@ The following changes were made:
 
 ### ICachedConfig Method Merges
 
-`ICachedConfig` was removed, but its methods were merged into `CachedConfig`, with some changes:
+`ICachedConfig` was removed. Separately, the observer registration methods on `KamiConfig` were renamed and now live on the `ObservableConfig` interface:
 
-- **REFACTORED:** `#registerObserver(ConfigObserver)` → `#registerConfigObserver(ConfigObserver)`
-- **REFACTORED:** `#unregisterObserver(ConfigObserver)` → `#unregisterConfigObserver(ConfigObserver)`
-    - While unregistration was not defined in `ICachedConfig` in v4, the method was present in implementations. It has been renamed for clarity
+- **REFACTORED:** `KamiConfig#registerObserver(ConfigObserver)` → `ObservableConfig#registerConfigObserver(ConfigObserver)`
+- **REFACTORED:** `KamiConfig#unregisterObserver(ConfigObserver)` → `ObservableConfig#unregisterConfigObserver(ConfigObserver)`
+    - These were never `ICachedConfig` methods. `CachedConfig`'s own surface is `register()`, `reloadConfig()`, `onConfigLoaded`, `loadCache`, `msg` and `loadMaterials`
 
 ## ⚠️ BREAKING Changes from AbstractSubsystem Abstraction
 
@@ -474,13 +474,13 @@ In v5, the `Module` class and supporting classes were reworked to be based on a 
 
 ### LoggerService Integration
 
-In v5, the `AbstractSubsystem` class was made into a `LoggerService`, which means it supports more advanced logging methods. Certain existing logging methods were removed, in favor of the default `LoggerService` methods:
+Subsystem logging now goes through `getLogger()`, which returns a `ComponentLogger`. The bare logging methods on `Module` were removed:
 
-- **REMOVED:** `Module#log(String)` (use `#info(String)` instead)
+- **REMOVED:** `Module#log(String)` (use `getLogger().info(...)` instead)
 - **REMOVED:** `Module#warnWithTrace(String msg)`
-    - No direct replacement is available, however you can use `#warn(Throwable, String)` to log a warning AND a stack trace
+    - Use `getLogger().warn(Throwable, VersionedComponent)` to log a warning AND a stack trace
 - **REMOVED:** `Module#errorWithTrace(String msg)`
-    - No direct replacement is available, however you can use `#error(Throwable, String)` to log an error AND a stack trace
+    - Use `getLogger().error(Throwable, VersionedComponent)` to log an error AND a stack trace
 - **REMOVED:** `Module#registerConfigObserver(ConfigObserver, KamiConfig)`
     - This was an alias of `KamiConfig#registerConfigObserver(ConfigObserver)`, use that method directly instead
 
@@ -497,7 +497,7 @@ These breaking changes implemented a similar prototype/patch model inside of `It
     - Use static method `ItemBuilder.load(ConfigurationSection)` instead
 - **REMOVED:** `ItemBuilder(ConfigurationSection, @Nullable OfflinePlayer)`
     - `OfflinePlayer` param was being used to set the skull owner, this can be done on your own after building the `ItemBuilder`
-    - Use `ItemBuilder(ConfigurationSection).setSkullOwner(OfflinePlayer.getName())` instead
+    - Use `ItemBuilder.load(ConfigurationSection).setSkullOwner(OfflinePlayer.getName())` instead
 - **RELOCATED:** `ItemBuilder(XMaterial, ConfigurationSection)`
     - Use static method `ItemBuilder.load(XMaterial, ConfigurationSection)` instead
 - **REMOVED:** `ItemBuilder(XMaterial, ConfigurationSection, @Nullable OfflinePlayer)`
@@ -555,14 +555,15 @@ Efforts were made to keep the `ItemBuilder` class and its methods as close to ba
     - NBT will have to be added in code, or with your own config parsing
     - (This was removed due to its poor type safety, lack of flexibility, and minimal integration by users)
 - **REFACTORED:** `#getUnbreakable()` → `#isUnbreakable()`
-    - Renamed to follow Java boolean naming conventions
+    - Renamed to follow Java boolean naming conventions, and **the return type changed**: v4 returned a
+      `TriState`, v5 returns a `boolean`. `TriState.NOT_SET` has no boolean equivalent
 - **REFACTORED:** `#addGlow(boolean glow)` → `#setGlow(boolean glow)`
     - Renamed to to better reflect behavior, the `#addGlow()` method has no params, while this one does
 - **REMOVED:** Method `#loadTypes(ConfigurationSection)`
     - This internal method was removed completely, due to the prototype/patch model having an immutable prototype
     - Use the new `ItemTypeLoader` class to load item types from configuration sections instead
     - If mutation of the prototype is needed, use the `#cloneWithNewPrototype(...)` methods to create a new instance with the desired prototype
-- **REFACTORED:** `#addEnchantment(XEnchantment, Integer)` → `#setEnchantment(XEnchantment, Integer)`
+- **REFACTORED:** `#addEnchant(XEnchantment, int)` → `#setEnchantment(XEnchantment, int)`
     - Name better reflects behavior, enchantment level is being set, not added
 - **REFACTORED:** `#addEnchantments(Map<XEnchantment, Integer>)` → `#setEnchantments(Map<XEnchantment, Integer>)`
     - Name better reflects behavior, enchantment levels are being set, not added
@@ -618,11 +619,11 @@ The following integrations have been removed from KamiCommon:
 - **REMOVED:** MythicMobs Plugin API
 
 These removals have resulted in the following breaking changes (removed APIs):
-- **REMOVED:** Open Method: `AbstractSubsystem#onItemsAdderLoaded()`
+- **REMOVED:** Open Method: `Module#onItemsAdderLoaded()`
     - Replace with your own bukkit event listening to `ItemsAdderLoadDataEvent` if needed
-- **REMOVED:** Open Method: `AbstractSubsystem#onMythicMobsLoaded()`
+- **REMOVED:** Open Method: `Module#onMythicMobsLoaded()`
     - Replace with your own onEnable trigger + event listener for `MythicReloadedEvent` if needed
-- **REMOVED:** Open Method: `AbstractSubsystem#onCitizensLoaded()`
+- **REMOVED:** Open Method: `Module#onCitizensLoaded()`
     - Replace with your own onEnable trigger + event listeners for `CitizensEnableEvent` and `CitizensReloadEvent` if needed
 - **REMOVED:** Static Method: `KamiPlugin#hasItemsAdder()`
     - Replace with your own plugin manager check for the `"ItemsAdder"` plugin if needed
@@ -632,12 +633,9 @@ These removals have resulted in the following breaking changes (removed APIs):
     - Replace with your own plugin manager check for the `"MythicMobs"` plugin if needed
 
 These internal methods were also removed during the refactor:
-- **REMOVED:** Class `com.kamikazejam.kamicommon.subsystem.integration.CitizensIntegration`
-- **REMOVED:** Class `com.kamikazejam.kamicommon.subsystem.integration.ItemsAdderIntegration`
-- **REMOVED:** Class `com.kamikazejam.kamicommon.subsystem.integration.MythicMobsIntegration`
-- **REMOVED:** Method `FeatureManager#onItemsAdderLoaded()`
-- **REMOVED:** Method `FeatureManager#onMythicMobsLoaded()`
-- **REMOVED:** Method `FeatureManager#onCitizensLoaded()`
+- **REMOVED:** Class `com.kamikazejam.kamicommon.modules.integration.CitizensIntegration`
+- **REMOVED:** Class `com.kamikazejam.kamicommon.modules.integration.ItemsAdderIntegration`
+- **REMOVED:** Class `com.kamikazejam.kamicommon.modules.integration.MythicMobsIntegration`
 - **REMOVED:** Method `ModuleManager#onItemsAdderLoaded()`
 - **REMOVED:** Method `ModuleManager#onMythicMobsLoaded()`
 - **REMOVED:** Method `ModuleManager#onCitizensLoaded()`

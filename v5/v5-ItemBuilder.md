@@ -114,7 +114,7 @@ The list forms are read by `MenuIconLoader` only, so they work on a menu icon an
 `IllegalArgumentException` when loaded as a plain item.
 
 Giving a list makes the icon rotate between materials. Accepted keys, in precedence order:
-`materials`, `material` as a list, `types`, `types` as a list.
+`materials`, `material` as a list, `types`, `type` as a list.
 
 An invalid material name in a list is **dropped with a warning** naming the config path, where the
 single form throws `IllegalArgumentException`.

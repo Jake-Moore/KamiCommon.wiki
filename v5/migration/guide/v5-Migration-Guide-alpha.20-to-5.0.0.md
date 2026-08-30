@@ -92,8 +92,8 @@ a file.
 - **REFACTORED:** `AbstractYamlHandler(AbstractConfig, File, Supplier)` → `(AbstractConfig, ConfigSource, Supplier)`
 - **REFACTORED:** `abstract T newConfig(MappingNode, File)` → `(MappingNode, ConfigSource)`
 - **REFACTORED:** `YamlHandlerStandalone(..., File, ...)` → `(..., ConfigSource, ...)`
-- **ADDED:** `StandaloneConfig(LoggerService, ConfigSource, @Nullable Supplier<InputStream>)`, and the
-  matching pair on `StandaloneConfigExt`
+- **ADDED:** `StandaloneConfig(LoggerService, ConfigSource, @Nullable Supplier<InputStream>)`.
+  `StandaloneConfigExt` keeps only its two `File`-based constructors
 - **ADDED:** `ConfigSource`, `FileConfigSource`, `StringConfigSource` in
   `com.kamikazejam.kamicommon.yaml.source`
 - **ADDED:** `YamlDefaultsUtil`, `NodePair` and `YAMLParser`, promoted from private/nested to public in

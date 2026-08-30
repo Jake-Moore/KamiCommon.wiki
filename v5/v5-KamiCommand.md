@@ -223,7 +223,8 @@ overload. Call it synchronously inside `perform`, because it reads the live `Com
 Clickable next and previous arrows appear automatically **if** your command has a parameter literally
 named `"page"` and every parameter before it has a default value.
 
-> **Migrating from v4:** these methods moved off `Txt` and the argument order changed.
+> **Migrating from v4:** `getPage` moved off `Txt` and the argument order changed. `Txt.titleizedPageTitle`
+> still exists, but lost its `KamiCommand` and `List<String>` parameters and no longer renders page arrows.
 > `Txt.titleizedPageTitle(title, pageCount, pageNum, ...)` is now
 > `CommandPaging.titleizedPageTitle(command, title, pageNum, pageCount)`. **`pageNum` and `pageCount`
 > are transposed**. The arity dropped from five to four and `command` moved to the front, so a blind

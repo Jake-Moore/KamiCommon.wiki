@@ -11,8 +11,9 @@ There is one exception.
 | everything else | **8** | matches the oldest server version this library supports |
 | `com.kamikazejam.kamicommon.database` | **11** | HikariCP, the connection pool, is Java 11 |
 
-Nothing else in the jar is above Java 8. HikariCP is the only bundled library that is, and `Database` is
-the only class that touches it, so the split is confined to that one package.
+HikariCP is the only bundled third-party library above Java 8, and `Database` is the only class that
+touches it, so that split is confined to one package. KamiCommon's own version-specific NMS classes also
+sit above the floor, by design: they are loaded by name only on servers that can read them.
 
 ## The database exception
 

@@ -14,10 +14,10 @@ Each configurable class is annotated with the new `com.kamikazejam.kamicommon.co
 
 **`KamiCommand.Config`**
 - Provides configurable options to previous hard-coded strings, color codes, and other properties used by the `KamiCommand` system.
-- The `errorColor` and `errorParamColor` are also used internally to apply consistent color formatting to the error messages from the default Types (`com.kamikazejam.kamicommon.command.type.Type`)
+- The `errorColorMini` and `errorParamColorMini` are also used internally to apply consistent color formatting to the error messages from the default Types (`com.kamikazejam.kamicommon.command.type.Type`)
 
 **`KamiCommandHelp.Config`**
-- Provides configurable options for the help command chat output, including title format and colors.
+- Provides configurable options for the help command chat output: the title format, the title placeholder, and whether children are sorted. Colours come from `KamiCommand.Config`.
 
 **`CommandPaging.Config`**
 - Provides configurable options for pagination titles, formatting, and page navigation error messages.
@@ -68,8 +68,8 @@ The New APIs are:
 
 ## New API Methods
 
-- **ADDED:** `Txt.getItemName(@Nullable ItemStack itemStack, String defaultName)`
-    - Overload of `Txt.getItemName(@Nullable ItemStack itemStack)` allowing a custom default name to be supplied, which is used if the item is invalid or does not have a custom display name.
+- **ADDED:** `Txt.getItemName(@Nullable ItemStack itemStack, VersionedComponent defaultName)`
+    - Overload of `Txt.getItemName(@Nullable ItemStack itemStack)` allowing a custom default name to be supplied, which is used only if the item is null, empty or air. A valid item with no display name falls back to its material name.
 - **ADDED:** `Txt.titleizedPageTitle(String title, int pageNum, int pageCount)`
 - **ADDED:** `ObservableConfig.unregisterConfigObservers()` (see javadoc)
 - **ADDED:** `ObservableConfig.reloadObservableConfig()` (see javadoc)
@@ -104,8 +104,8 @@ Added various utility methods to create clickable components for suggesting comp
 - **ADDED:** `KamiCommand#getSuggestionCommandLine`
 - **ADDED:** `KamiCommand#getHelpClickable`
 - **ADDED:** `KamiCommand#getHelpCommandLine`
-- **ADDED:** `KamiCommand#getCurrentTemplateChain`
-- **ADDED:** `KamiCommand#getCurrentTemplateUsage`
+- **ADDED:** `KamiCommand#getCurrentTemplateChainMini`
+- **ADDED:** `KamiCommand#getCurrentTemplateUsageMini`
 - **ADDED:** `KamiCommand#getCurrentCommandLine`
 - **ADDED:** `KamiCommand#getFullTemplate` (replaces `#getTemplate`)
 
@@ -170,8 +170,8 @@ New configurable options added to `PaginatedMenuOptions`:
 
 - **ADDED:** `#getNextPageInactiveIcon()` and `#setNextPageInactiveIcon(MenuIcon<PaginatedMenu>)`
 - **ADDED:** `#getPrevPageInactiveIcon()` and `#setPrevPageInactiveIcon(MenuIcon<PaginatedMenu>)`
-- **ADDED:** `#getNoNextPageIconMessage()` and `#setNoNextPageIconMessage(@Nullable String)` (null = disabled)
-- **ADDED:** `#getNoPrevPageIconMessage()` and `#setNoPrevPageIconMessage(@Nullable String)` (null = disabled)
+- **ADDED:** `#getNoNextPageIconMessageMini()` and `#setNoNextPageIconMessageMini(@Nullable String)` (null = disabled, value is MiniMessage)
+- **ADDED:** `#getNoPrevPageIconMessageMini()` and `#setNoPrevPageIconMessageMini(@Nullable String)` (null = disabled, value is MiniMessage)
 
 The new 'inactive' icons can be set (defaults to null) to show a specific icon in place of the normal next/prev icon, when there is no next/previous page.  
 This is useful if you'd like an icon to be present, instead of the current default behavior which is to hide the icon if there is no next/previous page.  
@@ -243,7 +243,8 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
 - **ADDED:** `ConfigSource`, `FileConfigSource`, `StringConfigSource` in
   `com.kamikazejam.kamicommon.yaml.source`. A config can now be backed by an in-memory YAML string
 - **ADDED:** `StandaloneConfig(LoggerService, ConfigSource, @Nullable Supplier<InputStream>)`, and the
-  matching `KamiConfig` / `KamiConfigExt` / `StandaloneConfigExt` constructors
+  matching `KamiConfig` and `KamiConfigExt` constructors. `StandaloneConfigExt` keeps only its two
+  `File`-based constructors
 - **ADDED:** `YamlDefaultsUtil`, `NodePair` and `YAMLParser`, promoted to public in
   `com.kamikazejam.kamicommon.yaml.util`
 
