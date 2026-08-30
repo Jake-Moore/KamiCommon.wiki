@@ -206,9 +206,6 @@ Changes include updated constructors and better control over how and when KamiCo
     - v4 code using `new KamiConfig(plugin, file, true)` should be simplified to `new KamiConfig(plugin, file)`
 - **REMOVED:** `KamiConfig(JavaPlugin, File, boolean addDefaults, boolean strictKeys)`
     - The temporary strict keys feature was removed. Treat the migration as if you were using the constructor without strict keys
-- **REMOVED:** `KamiConfig(JavaPlugin, File, boolean addDefaults, Supplier<InputStream>)`
-    - If you were using `addDefaults=false`, migrate to `new KamiConfig(plugin, file, null)`
-    - If you were using `addDefaults=true`, migrate to `new KamiConfig(plugin, file, yourSupplier)`
 
 ### Constructor Changes for `StandaloneConfig` (mirrored in `StandaloneConfigExt`)
 
@@ -491,8 +488,6 @@ These changes were inspired by the new [Paper Data Component API](https://docs.p
 These breaking changes implemented a similar prototype/patch model inside of `ItemBuilder`.
 
 **CONSTRUCTORS:** The constructors for `ItemBuilder` have been reworked and simplified:
-- **REMOVED:** `ItemBuilder()`
-    - You must now provide a prototype `ItemStack` when creating an `ItemBuilder` instance
 - **RELOCATED:** `ItemBuilder(ConfigurationSection)`
     - Use static method `ItemBuilder.load(ConfigurationSection)` instead
 - **REMOVED:** `ItemBuilder(ConfigurationSection, @Nullable OfflinePlayer)`
