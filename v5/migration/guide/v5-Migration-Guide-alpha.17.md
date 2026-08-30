@@ -5,6 +5,7 @@ This guide will help you migrate your v5 project to `5.0.0-alpha.17`. Please rev
 > **Note:** This guide includes limited 'new api' documentation. If you are looking for all New APIs in v5, please refer to the [v5 New APIs](https://github.com/Jake-Moore/KamiCommon/wiki/v5-New-APIs).
 > **Note:** This is not a summary of v5 changes. If you are looking for a summary of changes, please refer to the [v5 Changes Summary](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Changes-Summary).
 > **Note:** This is not a comprehensive v4->v5 migration guide. If you are looking for that, please refer to the [v5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide).
+> **Note:** For changes made **after** `5.0.0-alpha.20`, see [alpha.20 → 5.0.0](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide-alpha.20-to-5.0.0).
 
 ## Internal Dependencies Changes
 

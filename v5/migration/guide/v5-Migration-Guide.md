@@ -10,15 +10,18 @@ This guide will help you migrate your project from v4 to v5. Please review the c
 
 These classes were moved to a different package, but kept their original names:
 
-- `com.kamikazejam.kamicommon.configuration.spigot.ConfigObserver` → `com.kamikazejam.kamicommon.configuration.spigot.observe.ConfigObserver`
+- `com.kamikazejam.kamicommon.configuration.spigot.ConfigObserver` → `com.kamikazejam.kamicommon.configuration.observe.ConfigObserver`
+    - It also moved module, from `spigot-utils` to `standalone-utils`, so standalone consumers get it too
+    - `ObservableConfig` lives in the same package
 - `com.kamikazejam.kamicommon.modules.Module` → `com.kamikazejam.kamicommon.subsystem.module.Module`
 - `com.kamikazejam.kamicommon.modules.ModuleConfig` → `com.kamikazejam.kamicommon.subsystem.module.ModuleConfig`
 - `com.kamikazejam.kamicommon.modules.ModuleManager` → `com.kamikazejam.kamicommon.subsystem.module.ModuleManager`
 - `com.kamikazejam.kamicommon.modules.commands.CmdModules` → `com.kamikazejam.kamicommon.subsystem.module.commands.CmdModules`
 - `com.kamikazejam.kamicommon.modules.commands.UnmatchedCommand` → `com.kamikazejam.kamicommon.subsystem.module.commands.UnmatchedCommand`
-- `com.kamikazejam.kamicommon.modules.integration.CitizensIntegration` → `com.kamikazejam.kamicommon.subsystem.integration.CitizensIntegration`
-- `com.kamikazejam.kamicommon.modules.integration.ItemsAdderIntegration` → `com.kamikazejam.kamicommon.subsystem.integration.ItemsAdderIntegration`
-- `com.kamikazejam.kamicommon.modules.integration.MythicMobsIntegration` → `com.kamikazejam.kamicommon.subsystem.integration.MythicMobsIntegration`
+
+> **Note:** `CitizensIntegration`, `ItemsAdderIntegration` and `MythicMobsIntegration` were listed here
+> in an earlier revision of this guide. They were **removed entirely**, not relocated — see
+> [Integration Removals](#️-breaking-integration-removals). Do not update your imports to point at them.
 
 ## Renamed Classes
 
@@ -64,7 +67,27 @@ These classes were renamed, and possibly relocated as well:
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.oneclick.OneClickMenuOptions.OneClickMenuOptionsModification`
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.paginated.PaginatedMenuOptions.PaginatedMenuOptionsModification`
 - **REMOVED Class:** `com.kamikazejam.kamicommon.nms.util.data.MaterialData` (from `spigot-nms`)
-    - Removal from prior deprecation, Migrate to `XMaterialData` instead.
+    - Removal from prior deprecation. `XMaterialData` replaces it, but **this is not a rename** — five
+      things differ:
+
+    | `MaterialData` (removed) | `XMaterialData` (replacement) |
+    |---|---|
+    | `getMaterial()` returns `org.bukkit.Material` | `getMaterial()` returns **`XMaterial`** |
+    | `MaterialData(Material)`, `MaterialData(Material, byte)` | **no `org.bukkit.Material` constructor** |
+    | `MaterialData(XMaterial, byte)` | `XMaterialData(XMaterial, int)` |
+    | `toMaterialData()` | **no equivalent** |
+    | `getXMaterialFromMaterial()` | **no equivalent** — it is now just `getMaterial()` |
+
+    - `getMaterial()` keeps its name and changes its return type, so it breaks at compile time. The fix
+      is `getMaterial().parseMaterial()`. To construct from a Bukkit `Material`, go through
+      `XMaterial.matchXMaterial(material)`.
+    - ⚠️ **`XMaterialData` has no `equals`/`hashCode`.** `MaterialData` was a Lombok `@Data` class with
+      value equality; `XMaterialData` uses identity equality. Anything using these as map keys, in a
+      `Set`, or through `List.contains()` changes behaviour **with no compiler error**. This is the only
+      one of the five that fails silently.
+    - Most callers do not want `XMaterialData` directly. The live `AbstractBlockUtil` API takes
+      **`XBlockData`**, which wraps it and adds `level` and `slabType`, with presets `SOURCE_WATER`,
+      `STATIONARY_WATER`, `UPPER_STONE_SLAB` and `RED_SAND`.
 - **REMOVED Class:** `com.kamikazejam.kamicommon.nms.abstraction.event.EventManager` (from `spigot-nms`)
     - Modules `spigot-utils` and `spigot-jar` are both affected, this API has been removed.
 - **REMOVED Class:** `com.kamikazejam.kamicommon.nms.provider.EventManagerProvider` (from `spigot-nms`)
@@ -73,6 +96,22 @@ These classes were renamed, and possibly relocated as well:
     - The `EventManager` nms feature has been removed, so this method is no longer available
 - **REMOVED:** Method `NmsAPI#getEventManagerProvider`
     - The `EventManager` nms feature has been removed, so this method is no longer available
+- ⚠️ **There is no replacement for `EventManager`.** `verifyHandiness` exists nowhere in v5. The whole
+  abstraction was seven lines, so here it is to reimplement:
+
+```java
+// 1.8.x — no off-hand exists, so PlayerInteractEvent has no getHand()
+boolean verifyHandiness(PlayerInteractEvent e) { return e.getAction() != Action.PHYSICAL; }
+boolean verifyHandiness(BlockPlaceEvent e)     { return true; }
+
+// 1.9+ — dual wielding makes these events fire twice
+boolean verifyHandiness(PlayerInteractEvent e) { return e.getHand() == null || e.getHand() == EquipmentSlot.HAND; }
+boolean verifyHandiness(BlockPlaceEvent e)     { return e.getHand() == EquipmentSlot.HAND; }
+```
+
+  If you support 1.9 and above only, inline the second pair and delete the abstraction. **If you still
+  support 1.8, you cannot**: `EquipmentSlot` and `PlayerInteractEvent#getHand()` do not exist there, so
+  you need a version check or reflection. That is exactly why the abstraction existed.
 - **REMOVED:** Class `com.kamikazejam.kamicommon.item.IAItemBuilder` (from `spigot-utils`)
     - The ItemsAdder integration is no longer available
     - See the Javadoc class comment on `ItemBuilder` for recommendations on integrating with ItemsAdder
@@ -89,6 +128,30 @@ In v4 the following classes and methods were deprecated, and have now been remov
 
 - `ModuleManager.get(Class<T> moduleClass)` (use your own singleton management on modules instead)
 - `KamiPlugin.getModule(Class<M> moduleClass)` (use your own singleton management on modules instead)
+
+## ⚠️ BREAKING NMS Changes
+
+Three changes in `spigot-nms` that affect callers or subclassers.
+
+- **REMOVED:** public method `AbstractBlockUtil#setBlock(Block, XBlockData, PlaceType)`
+    - It became a `protected abstract setBlockInternal(...)` behind a private gate, and all six
+      `setBlockSuperFast(...)` overloads became `public final`
+    - **Callers:** use `setBlockSuperFast(...)`. This is a hard compile break
+    - **Subclassers:** override `setBlockInternal(...)`; you can no longer override `setBlockSuperFast`
+- **REFACTORED:** `AbstractMessageManager#processAndSend(CommandSender, KMessage)` is no longer abstract
+    - The abstract hook is now `protected abstract processAndSendInternal(...)`, and the other five
+      `processAndSend` overloads became `final`
+    - **Callers are unaffected. Subclassers must move their implementation to `processAndSendInternal`**
+- **ADDED:** four methods on `AbstractItemEditor`, reachable via `NmsAPI.getItemEditor()`
+
+```java
+boolean   isUnbreakable(@NotNull ItemMeta meta);
+ItemStack setDamage(@NotNull ItemStack item, int damage);
+int       getDamage(@NotNull ItemStack item);
+boolean   isDamageable(@NotNull ItemStack item);
+```
+
+  Additive for callers, breaking for anyone subclassing `AbstractItemEditor`.
 
 ## ⚠️ BREAKING Redis Changes
 
@@ -347,8 +410,8 @@ A few minor (but BREAKING) changes were made to KamiCommand:
 
 The Config Observer system was reconsidered and had some key modifications for clarity and extendibility.
 
-- `ConfigObserver` was relocated one package deeper, see [Relocated Classes](#relocated-classes-names-preserved) above
-- **ADDED:** `com.kamikazejam.kamicommon.configuration.spigot.observe.ObservableConfig`
+- `ConfigObserver` was relocated, see [Relocated Classes](#relocated-classes-names-preserved) above
+- **ADDED:** `com.kamikazejam.kamicommon.configuration.observe.ObservableConfig`
     - This interface lays the foundation for any class that wishes to be observable by `ConfigObserver`s
     - It requires registration management methods (of `ConfigObserver`s) to be implemented
 
@@ -579,6 +642,29 @@ These internal methods were also removed during the refactor:
 - **REMOVED:** Method `ModuleManager#onMythicMobsLoaded()`
 - **REMOVED:** Method `ModuleManager#onCitizensLoaded()`
 
+## Changes after `5.0.0-alpha.20`
+
+Everything above documents `4.0.0` up to `5.0.0-alpha.20`. There is a lot more since, and it is split in
+two so you only read what applies to you.
+
+**Coming from 4.0.0?** The changes after alpha.20 are mostly new capability rather than renames, so they
+are documented as topic pages:
+
+- [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components) —
+  `VersionedComponent` replaced coloured `String`s across the item, menu and command APIs. **This is the
+  change most likely to block a port.**
+- [Adventure and Server Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Adventure-and-Server-Versions)
+- [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions) — every module now
+  targets Java 8
+- [Redis](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Redis) and
+  [Database](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Database)
+- [Configuration System](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Config-System)
+
+**Tracking the v5 pre-releases?** Then you need the removals and renames as a list, and several of them
+concern APIs that only ever existed inside v5:
+
+> ### ➡️ [Migrating from `5.0.0-alpha.20` to `5.0.0`](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide-alpha.20-to-5.0.0)
+
 ---
 
-> Last Updated: September 1, 2025, for commit a23c4493335e7e918479c3292e9a15afd1d80e4a
+> **Scope:** this guide covers `4.0.0` → `5.0.0`. Changes made within the v5 pre-releases are in the [pre-release guides](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide-alpha.20-to-5.0.0).

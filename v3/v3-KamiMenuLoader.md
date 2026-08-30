@@ -5,7 +5,7 @@ This wiki page will describe the format for loading a `KamiMenu` from a configur
 This loading process is dividing into a few classes with their respective responsibilities.  
 
 ## MenuSizeLoader
-See [GUI-System#MenuSize](https://github.com/Jake-Moore/KamiCommon/wiki/GUI-System#menusize) for information on this class.  
+See [GUI-System#MenuSize](https://github.com/Jake-Moore/KamiCommon/wiki/v3-GUI-System#menusize) for information on this class.  
 A `MenuSize` is loaded via the keys: `type` or `rows` or `row`.  
 If using `type`, the string should match a known `InventoryType` name. The `type` field has loading priority over the rows.
 
@@ -21,7 +21,7 @@ rows: 3
 The `MenuSizeLoader` class will attempt to inform console with information about failures, specifically when a type is invalid, or the row count out of bounds.
 
 ## MenuItemLoader
-See [ItemBuilder Config Format](https://github.com/Jake-Moore/KamiCommon/wiki/ItemBuilder#ibuilder-config-loading-format) for details on how items get loaded.  
+See [ItemBuilder Config Format](https://github.com/Jake-Moore/KamiCommon/wiki/v3-ItemBuilder#ibuilder-config-loading-format) for details on how items get loaded.  
 The `MenuItemLoader` class is responsible for loading an ItemBuilder and then wrapping it into a `MenuItem` with additional properties. 
 
 #### Example

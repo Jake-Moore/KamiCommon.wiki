@@ -1,0 +1,107 @@
+# NmsAPI
+
+## **⚠️ Usage ⚠️**
+Available in `spigot-utils` and its inheritors (`spigot-jar`).
+
+`NmsAPI` is the entry point for everything version-specific. It is a static facade: there is no instance
+to obtain and no initialisation to perform. Behind it,
+[KamiCommonNMS](https://github.com/Jake-Moore/KamiCommonNMS) ships an implementation for every supported
+Minecraft version and picks one by name at runtime, so your code never contains a version check.
+
+```java
+ItemStack held = NmsAPI.getItemInMainHand(player);
+NmsAPI.getTeleporter().teleportWithoutEvent(player, location);
+```
+
+## What it exposes
+
+**Text** — see [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components)
+
+```java
+VersionedComponentSerializer getVersionedComponentSerializer();   // new in v5
+ComponentLoggerAdapter       getComponentLoggerAdapter();         // new in v5
+```
+
+**Items**
+
+```java
+AbstractItemEditor getItemEditor();       // display name, lore, unbreakable, damage, durability
+NmsItemMethods     getNmsItemMethods();
+AbstractItemTextPre_1_17 getItemText();
+
+ItemStack getItemInMainHand(Player);
+void      setItemInMainHand(Player, ItemStack);
+ItemStack getItemInOffHand(Player);       // null below 1.9
+void      setItemInOffHand(Player, ItemStack);   // throws UnsupportedOperationException below 1.9
+```
+
+**World and blocks**
+
+```java
+AbstractBlockUtil getBlockUtil();         // fast block setting, XBlockData
+NMSWorld          getNMSWorld(World);
+AbstractTeleporter getTeleporter();
+```
+
+**Entities, packets, commands, misc**
+
+```java
+AbstractEntityMethods  getEntityMethods();
+NMSPacketHandler       getPacketHandler();
+CommandMapModifier     getCommandMapModifier();
+AbstractMessageManager getMessageManager();
+Color                  getJavaColor(ChatColor);
+String                 getNamespaced(Enchantment);
+```
+
+## Version information
+
+```java
+NmsVersion.getMCVersion();             // e.g. "1.20.4"
+NmsVersion.getFormattedNmsInteger();   // a comparable integer, see below
+NmsVersion.isWineSpigot();
+```
+
+`getFormattedNmsInteger()` encodes the version so it can be compared with `<` and `>`:
+
+- **`1.x` versions** keep their v4 encoding exactly: `1.8` → 1080, `1.8.8` → 1088, `1.20.4` → 1204,
+  `1.21.10` → 12110. Every threshold you already wrote still works.
+- **Calendar versions**, meaning major 2 and above, use `major*10000 + minor*100 + patch`: `26.2` →
+  260200, `26.1.2` → 260102.
+
+> ⚠️ The second rule is new in v5. The old formula gave `26.2` → 2620, which sorted *below* `1.21.11` →
+> 12111. If you stored a v4-computed number for a calendar version, recompute it.
+
+v5 also tolerates trailing non-numeric components, because Paper 26.x reports its version as
+`26.2.build.115-stable`. v4 threw on every 26.x server.
+
+## Diagnostics
+
+- `/kc nmsversion` — the detected version and its formatted integer
+- `/kc nmsproviders` — which implementation resolved for each capability
+- `/kc nmstest` — runtime checks that need a player
+
+## What is public API
+
+Types marked `@ApiStatus.Internal` — roughly 60 of them, including `ShimLoader`, `TextBundles`,
+`NmsBundles`, the version providers, and every concrete `VersionedComponent_*` — are dispatch targets
+resolved by string. They are `public` because the loader needs them to be, not because you should call
+them. They can be renamed, split or moved between modules without a major version bump.
+
+Two interfaces are deliberately **not** marked internal, because they are the extension points for
+writing your own version module:
+
+- `NmsBundle` — the entry point into one version implementation. Every capability is a `default` method
+  that throws, so a module implements only what it ships.
+- `TextBundle` — the text boundary interface.
+
+> **Do not relocate `com.kamikazejam.kamicommon.nms.bundle.*` or
+> `com.kamikazejam.kamicommon.nms.text.TextBundleImpl_*`** when shading. The lookup is by string name.
+
+## Removed since v4
+
+| removed | replacement |
+|---|---|
+| `NmsAPI.getEventManager()`, `getEventManagerProvider()`, and the `EventManager` interface | **none** — see the [Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide) |
+| `nms.util.data.MaterialData` | `XMaterialData`, but it is not a rename |
+| `nms.abstraction.entity.EntityMethodsPre_1_13` | none needed — `getSpawnerType` and `setSpawnerType` are still on `AbstractEntityMethods` |

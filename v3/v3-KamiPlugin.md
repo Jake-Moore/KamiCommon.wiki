@@ -41,4 +41,4 @@ Here is that method:
 // It will have its internal config loaded and then startup methods called, along with disable method called on plugin and/or module shutdown.
 kamiPlugin.registerModule(CustomEnchantsModule.class);
 ```
-For more information on the module system, see the [Module System](https://github.com/Jake-Moore/KamiCommon/wiki/Module-System) page.
+For more information on the module system, see the [Module System](https://github.com/Jake-Moore/KamiCommon/wiki/v3-Module-System) page.

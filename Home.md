@@ -1,8 +1,8 @@
 Welcome to the KamiCommon wiki!  
 Please select your current API version, which will direct you to the appropriate documentation.
 
-## [v5 API (WIP) (click me)](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Getting-Started)
-🚀 **Status: Active Development** 🛠️
+## [v5 API (click me)](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Getting-Started)
+🚀 **Status: Stable, actively maintained** 🛠️
 
 ## [v4 API (click me)](https://github.com/Jake-Moore/KamiCommon/wiki/v4-Getting-Started)
 🚧 **Status: End of Life (EOL)** 🚧  

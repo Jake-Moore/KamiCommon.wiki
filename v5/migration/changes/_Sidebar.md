@@ -4,37 +4,19 @@
 - [Welcome](#welcome-to-kamicommon-v5-)
 - [Overview](#overview)
 
-### Package Restructuring
-- [Module System Reorganization](#module-system-reorganization)
-- [Configuration System Updates](#configuration-system-updates)
-
-### New Subsystem Architecture
-- [Feature System](#feature-system)
-- [AbstractSubsystem Foundation](#abstractsubsystem-foundation)
-
-### Enhanced Configuration System
-- [Configurable Classes](#configurable-classes)
-- [Constructor Improvements](#constructor-improvements)
-
-### Command System Enhancements
-- [Label Passthrough](#label-passthrough)
-- [Permission System](#permission-system)
-- [Command Paging](#command-paging)
-
-### Menu Framework Improvements
-- [Type Safety Enhancements](#type-safety-enhancements)
-- [Click System Consolidation](#click-system-consolidation)
-- [Menu Options and Events](#menu-options-and-events)
-
-### Redis System Simplification
-- [Generic Type Removal](#generic-type-removal)
-- [API Consolidation](#api-consolidation)
-
-### Dependency Management
-- [Jackson Removal](#jackson-removal)
-- [Internal Improvements](#internal-improvements)
-
-### Migration Support
+### What changed
+- [Text replaced strings](#text-replaced-strings)
+- [Package Restructuring](#package-restructuring)
+- [New Subsystem Architecture](#new-subsystem-architecture)
+- [Enhanced Configuration System](#enhanced-configuration-system)
+- [Command System Enhancements](#command-system-enhancements)
+- [Menu Framework Improvements](#menu-framework-improvements)
+- [ItemBuilder Overhaul](#itembuilder-overhaul)
+- [Redis and Database](#redis-and-database)
+- [Dependency Management](#dependency-management)
+- [Java 8 floor](#java-8-floor)
 - [Deprecated API Cleanup](#deprecated-api-cleanup)
-- [Configuration Migration](#configuration-migration)
 
+### Back to
+- [v5 Home](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Getting-Started)
+- [All v5 pages](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Getting-Started#where-to-go-next)

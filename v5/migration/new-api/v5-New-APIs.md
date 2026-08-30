@@ -208,6 +208,77 @@ The `ItemBuilder` class faced a rework in v5, and a few new classes and API meth
         - See the javadoc and method implementation for details.
 
 
+## New APIs after `5.0.0-alpha.20`
+
+Everything above landed up to `5.0.0-alpha.20`. These arrived afterwards. For how to use them rather
+than a list of what exists, follow the topic-page links.
+
+### Text and components
+
+The largest addition in v5. `VersionedComponent` works identically on every server from 1.8.8 to 26.2.
+
+- **ADDED:** `NmsAPI.getVersionedComponentSerializer()` — the entry point
+- **ADDED:** `VersionedComponentSerializer` with `fromMiniMessage(String)`,
+  `fromMiniMessage(String, TextPlaceholder...)`, `fromPlainText`, `fromLegacyAmpersand`,
+  `fromLegacySection`, `fromJson`
+- **ADDED:** `VersionedComponent` with `sendTo(...)`, `append`, `click`, `hover`, `decorate`,
+  `createInventory`, and five `serialize*` methods
+- **ADDED:** `TextPlaceholder.literal / miniMessage / component` — `literal` is the escape-safe form for
+  user input
+- **ADDED:** `ClickAction`, `TextDecoration`
+- **ADDED:** `VersionedComponentUtil` — display name and lore on `ItemMeta`, on any version
+- **ADDED:** `ComponentLogger`, and `KamiPlugin#getColorComponentLogger()`
+- **ADDED:** `MiniMessageBuilder` in `com.kamikazejam.kamicommon.text` — multi-line messages from config,
+  with replacements and PlaceholderAPI
+- **ADDED:** `ColoredStringParser.parse(String)` — detects whether a config string is legacy or
+  MiniMessage
+- **ADDED:** `ModernVersionedComponent#asNativeComponent()` — the server's own Adventure component, on
+  1.18.2 and above, behind an `instanceof` check
+
+→ [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components) ·
+[Adventure and Server Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Adventure-and-Server-Versions)
+
+### Configuration
+
+- **ADDED:** `ConfigSource`, `FileConfigSource`, `StringConfigSource` in
+  `com.kamikazejam.kamicommon.yaml.source` — a config can now be backed by an in-memory YAML string
+- **ADDED:** `StandaloneConfig(LoggerService, ConfigSource, @Nullable Supplier<InputStream>)`, and the
+  matching `KamiConfig` / `KamiConfigExt` / `StandaloneConfigExt` constructors
+- **ADDED:** `YamlDefaultsUtil`, `NodePair` and `YAMLParser`, promoted to public in
+  `com.kamikazejam.kamicommon.yaml.util`
+
+→ [Configuration System](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Config-System)
+
+### Redis
+
+- **ADDED:** `RedisConf.fromUrl(String)` — parses `redis://` and `rediss://`, with optional
+  `user:pass@`, port and `/database`
+- **ADDED:** `RedisConf` fields `username` (ACL user), `database` and `ssl`, with matching constructors
+  and `RedisConf.of(address, port, username, password)`
+- **ADDED:** `RedisConf.DEFAULT_PORT`, and `equals` / `hashCode` / `toString`, which is what makes the
+  connection cache work
+
+→ [Redis](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Redis)
+
+### Database
+
+- **ADDED:** `Database#shutdown()` — closes the connection pool. There was previously no way to close it
+
+→ [Database](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Database)
+
+### Utilities
+
+- **ADDED:** `LegacyColors#strip(String)` and `LegacyColors.STRIP_COLOR_PATTERN`
+- **ADDED:** `TextUtil` in `shared-utils`, carrying `capitalize(String)` and `IntegerToRomanNumeral(int)`
+- **ADDED:** `ItemBuilder(Material)` constructor, alongside the `ItemStack` and `XMaterial` forms
+
+### Tooling
+
+- **ADDED:** `/kc nmsproviders` — shows which NMS implementation resolved for each capability on this
+  server
+- **ADDED:** `-sources` and `-javadoc` jars on all six published coordinates, and hosted javadoc at
+  [docs.jake-moore.dev/KamiCommon](https://docs.jake-moore.dev/KamiCommon/)
+
 ---
 
-> Last Updated: September 1, 2025, for commit a23c4493335e7e918479c3292e9a15afd1d80e4a
+> **Scope:** every API added in `5.0.0`, in the order it arrived. For how to use these rather than a list of what exists, follow the topic-page links in each section.
