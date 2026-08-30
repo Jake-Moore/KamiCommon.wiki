@@ -180,6 +180,22 @@ See [KamiCommand](https://github.com/Jake-Moore/KamiCommon/wiki/v5-KamiCommand).
 
 **If you stored a v4- or early-v5-computed number for a calendar version, recompute it.**
 
+## Config keys that now work, and one that moved
+
+- **FIXED:** `unbreakable:` and `hide-attributes:` in an item or icon section were read through a check
+  that could never return true, so both were silently ignored. They now apply. If you set either in a
+  config and wondered why nothing happened, it will start working
+    - On a menu icon, `hide-attributes: false` can now suppress the global default. Previously the
+      default applied whatever you wrote
+- **CHANGED:** a subsystem's config key now normalises spaces to underscores for **features** as well as
+  modules, from one shared derivation on `AbstractSubsystem`
+    - Only affects a `Module` or `Feature` whose `getName()` contains a space. `MyFeature` is unchanged;
+      `My Feature` moves from `features.My Feature.featurePrefix` to
+      `features.My_Feature.featurePrefix`
+    - Modules already normalised, so this only closes the gap on the feature side. Rename the key in
+      `features.yml` if you have one; the existing "missing string key, using default" warning names
+      exactly what it looked for
+
 ## Java 8 floor
 
 - **CHANGED:** every module now compiles to Java 8 and publishes `org.gradle.jvm.version = 8`, where they

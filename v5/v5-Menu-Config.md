@@ -65,12 +65,13 @@ icons.setMenuClick("exit", data -> data.getPlayer().closeInventory());
 | `rows` | int | none | used when `type` is absent or invalid |
 | `row` | int | none | alias, checked after `rows` |
 | `filler` | section | default filler | a full icon section; its id is forced to `filler` |
-| `icons` | section | **required** | |
+| `icons` | section | none | each child key becomes an icon id |
 
 Size resolution runs `type` → `rows` → `row`, and throws `IllegalStateException` naming the config path
 if none resolve.
 
-> ⚠️ **`icons` is effectively required.** A menu section without it throws rather than loading empty.
+`icons` is optional. A menu section without it loads normally and has no icons beyond the filler,
+which is a reasonable way to define a purely decorative menu.
 
 ## Icon keys
 
