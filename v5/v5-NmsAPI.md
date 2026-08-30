@@ -104,4 +104,4 @@ writing your own version module:
 |---|---|
 | `NmsAPI.getEventManager()`, `getEventManagerProvider()`, and the `EventManager` interface | **none**. See the [Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide) |
 | `nms.util.data.MaterialData` | `XMaterialData`, but it is not a rename |
-| `nms.abstraction.entity.EntityMethodsPre_1_13` | none needed. `getSpawnerType` and `setSpawnerType` are still on `AbstractEntityMethods` |
+| `nms.abstraction.entity.EntityMethodsPre_1_13` | still shipped, but no longer part of the documented API. `getSpawnerType` and `setSpawnerType` are on `AbstractEntityMethods` |

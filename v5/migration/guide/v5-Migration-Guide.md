@@ -273,11 +273,11 @@ See [v5 New APIs](https://github.com/Jake-Moore/KamiCommon/wiki/v5-New-APIs) for
 The following breaking changes were made to `Txt`:
 
 - **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, KamiCommand)`
-    - **REPLACED with:** `CommandPaging.getPage(KamiCommand, List<KMessageSingle> lines, int pageNum, String title)`
+    - **REPLACED with:** `CommandPaging.getPage(KamiCommand, List<VersionedComponent> lines, int pageNum, String title)`
 - **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, CommandSender, KamiCommand)`
     - No direct replacement
 - **REMOVED:** `Txt.getPage(List<KMessageSingle>, int, String, int, KamiCommand, List<String>)`
-    - **REPLACED with:** `CommandPaging.getPage(KamiCommand, List<KMessageSingle> lines, int pageNum, String title, int pageheight)`
+    - **REPLACED with:** `CommandPaging.getPage(KamiCommand, List<VersionedComponent> lines, int pageNum, String title, int pageheight)`
 - **REMOVED:** `Txt.getMessageEmpty()`
     - **REPLACED with:** `CommandPaging.Config#noPagesMessage`
 - **REMOVED:** `getMessageInvalid(int)`
@@ -387,8 +387,9 @@ A few minor (but BREAKING) changes were made to KamiCommand:
 
 - **RENAMED:** `KamiCommand.help` → `KamiCommand.helpComments`
     - This better reflects the purpose of the variable, which is to allow a list of lines to be added atop the help output in chat
-    - **ALSO RENAMED:** `#setHelp(List<KMessageSingle> help)` → `#setHelpComments(List<KMessageSingle> helpComments)`
-    - **ALSO RENAMED:** `#setHelp(KMessageBlock block)` → `#setHelpComments(KMessageBlock block)`
+    - **ALSO RENAMED:** `#setHelp(List<KMessageSingle> help)` → `#setHelpComments(List<VersionedComponent> helpComments)`
+    - **ALSO REPLACED:** `#setHelp(KMessageBlock block)` → `#setHelpComments(VersionedComponent... helpComments)`
+    - The element type changed too: these take `VersionedComponent` in v5, not `KMessageSingle`
 - **REFACTORED:** `#execute(CommandSender sender, List<String> args)` → `#execute(CommandSender sender, String label, List<String> args)`
 - **REMOVED:** `#getTemplateClickSuggest(boolean addDesc, boolean onlyFirstAlias, boolean onlyOneSubAlias, CommandSender sender)`
     - Internal reworks left this method unused, so it was removed

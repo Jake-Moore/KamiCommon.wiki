@@ -60,17 +60,17 @@ Pagination Methods for Commands, located in `Txt` were reworked into a dedicated
 
 The New APIs are:
 
-- **ADDED:** static access to `CommandPage.PAGEHEIGHT_PLAYER`
-- **ADDED:** static access to `CommandPage.PAGEHEIGHT_CONSOLE`
+- **ADDED:** static access to `CommandPaging.PAGEHEIGHT_PLAYER`
+- **ADDED:** static access to `CommandPaging.PAGEHEIGHT_CONSOLE`
 - **ADDED:** `CommandPaging.titleizedPageTitle(KamiCommand command, String title, int pageNum, int pageCount)` (see javadoc)
-- **ADDED:** `CommandPaging.getPage(KamiCommand command, List<KMessageSingle> lines, int pageNum, String title)` (see javadoc)
-- **ADDED:** `CommandPaging.getPage(KamiCommand command, List<KMessageSingle> lines, int pageNum, String title, int pageheight)` (see javadoc)
+- **ADDED:** `CommandPaging.getPage(KamiCommand command, List<VersionedComponent> lines, int pageNum, String title)` (see javadoc)
+- **ADDED:** `CommandPaging.getPage(KamiCommand command, List<VersionedComponent> lines, int pageNum, String title, int pageheight)` (see javadoc)
 
 ## New API Methods
 
 - **ADDED:** `Txt.getItemName(@Nullable ItemStack itemStack, String defaultName)`
     - Overload of `Txt.getItemName(@Nullable ItemStack itemStack)` allowing a custom default name to be supplied, which is used if the item is invalid or does not have a custom display name.
-- **ADDED:** `Txt.titleizedPageTitle(String title, int pageNum, int pageCount, List<String> args)`
+- **ADDED:** `Txt.titleizedPageTitle(String title, int pageNum, int pageCount)`
 - **ADDED:** `ObservableConfig.unregisterConfigObservers()` (see javadoc)
 - **ADDED:** `ObservableConfig.reloadObservableConfig()` (see javadoc)
 - **ADDED:** `PaginatedMenuLoader.loadMenu(ConfigurationSection, String key, @Nullable PaginationLayout)`

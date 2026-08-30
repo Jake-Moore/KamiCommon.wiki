@@ -42,7 +42,8 @@ the abstract methods you implement.
 
 **Its dependencies arrive unrelocated, and relocating them is your job.** `spigot-utils` exports
 `spigot-nms`, `item-nbt-api`, `XSeries`, `gson`, `commons-text`, `snakeyaml` and `org.json` as `api`
-dependencies, at their real package names. Shipping those unrelocated means colliding with every other
+dependencies, at their real package names. **`commons-lang3` comes too**, transitively through
+`commons-text`, and needs relocating just the same. Shipping those unrelocated means colliding with every other
 plugin that carries a different version of the same library.
 
 > A jar built against `spigot-utils` without shading is unlikely to work on a server, whether or not the

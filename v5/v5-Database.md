@@ -14,14 +14,19 @@ only bundled library above Java 8 and this is the only class that touches it.
 
 ```java
 public class MyDatabase extends Database {
+    private static final java.util.logging.Logger LOG = java.util.logging.Logger.getLogger("MyDatabase");
+
     public MyDatabase() {
         super("mysql.internal", 3306, "myplugin", "user", "password");
     }
 
-    @Override public void info(String msg) { getLogger().info(msg); }
-    @Override public void warn(String msg) { getLogger().warning(msg); }
+    @Override public void info(String msg) { LOG.info(msg); }
+    @Override public void warn(String msg) { LOG.warning(msg); }
 }
 ```
+
+`Database` lives in `shared-jar`, which has no Bukkit on its classpath, so bring your own logger. The
+two abstract methods are the only ones you must implement.
 
 The constructor connects immediately and calls `onConnected()`. On Java 8, 9 or 10 it throws
 `IllegalStateException` naming your Java version.

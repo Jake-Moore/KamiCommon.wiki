@@ -222,9 +222,9 @@ KamiMap, KamiSet, KamiTreeSet}`, `util/data/{ANSI, Pair, SimpleStringCoder, TriS
 
 ## Other removals
 
-- **REMOVED Class:** `nms.abstraction.entity.EntityMethodsPre_1_13`
-    - Only code naming the type breaks. `getSpawnerType` and `setSpawnerType` are still declared on
-      `AbstractEntityMethods`
+- **MOVED:** `nms.abstraction.entity.EntityMethodsPre_1_13` left the documented `api` surface and is no
+  longer in the aggregated javadoc. It still ships and is still on your compile classpath, so nothing
+  breaks. Prefer `AbstractEntityMethods`, which declares `getSpawnerType` and `setSpawnerType`
 - **REMOVED:** NBT support on `ItemBuilder`: `getNbtData()`, `loadNBT(ConfigurationSection)` and the
   `nbt:` config section
     - Apply NBT after `build()` using the bundled NBT-API. An `nbt:` block in an existing config is
