@@ -49,7 +49,7 @@ myMenu:
       slotInLastRow: 4
 ```
 
-Every key under `icons` becomes an icon whose **id is the config key**, which is what you use from code:
+Every key under `icons` becomes an icon whose **id is the config key**. Use that id from code:
 
 ```java
 icons.setMenuClick("exit", data -> data.getPlayer().closeInventory());

@@ -61,8 +61,8 @@ context.getLabel()             // the alias actually typed
 > `args` becomes `context.getArgs()`. `execute(...)` also gained a `String label` parameter and is now
 > `final`. Override `perform`, not `execute`.
 
-`getLabel()` is new in v5 and is what the help title and page-flip arrows use, so a command reached
-through two aliases produces the right text for each.
+`getLabel()` is new in v5. It is used internally for the help title and the page-flip arrows, so a
+command reached through two aliases renders correctly under each one.
 
 ## Parameters
 

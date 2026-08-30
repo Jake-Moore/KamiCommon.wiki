@@ -255,8 +255,8 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
   `user:pass@`, port and `/database`
 - **ADDED:** `RedisConf` fields `username` (ACL user), `database` and `ssl`, with matching constructors
   and `RedisConf.of(address, port, username, password)`
-- **ADDED:** `RedisConf.DEFAULT_PORT`, and `equals` / `hashCode` / `toString`, which is what makes the
-  connection cache work
+- **ADDED:** `RedisConf.DEFAULT_PORT`, and `equals` / `hashCode` / `toString`, which the connection
+  cache relies on
 
 → [Redis](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Redis)
 

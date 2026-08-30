@@ -114,8 +114,8 @@ menu.modifyIcons(...);           menu.placeIcons(predicate);  // null predicate 
 menu.getPlayer();  menu.getEvents();  menu.getOptions();  menu.getMenuSize();
 ```
 
-`placeIcons(null)` is what you call after changing icons from inside a click handler, to make the change
-visible immediately.
+Call `placeIcons(null)` after changing icons from inside a click handler, to make the change visible
+immediately.
 
 ## Icons
 

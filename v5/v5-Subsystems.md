@@ -109,7 +109,7 @@ is not part of the path. Features work the same way with `getFeatureYmlPath()` a
 suffix.
 
 > ⚠️ **You must override these two methods.** They return `null` by default, and a subsystem resolving
-> its config dereferences the result, so a plugin that skips this gets a `NullPointerException` at
+> its config dereferences the result. A plugin that skips this gets a `NullPointerException` at
 > registration. A missing resource file throws too, naming the path it looked for.
 
 On the server, the config lands at `plugins/<plugin>/modules/<name>.yml`. Override

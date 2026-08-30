@@ -1,8 +1,8 @@
 # Java Versions
 
 **KamiCommon runs on Java 8.** Every module compiles to class-file major 52, so it loads on any server
-from 1.8.x upward. That is not a claim about what is bundled; it is what the bytecode targets, and it is
-checked on every build rather than assumed.
+from 1.8.x upward. This describes the bytecode target rather than what is bundled, and it is checked on
+every build.
 
 There is one exception.
 
