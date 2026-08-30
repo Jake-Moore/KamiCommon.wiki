@@ -41,9 +41,10 @@ See [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-
 - **BREAKING:** `import com.kamikazejam.kamicommon.nms.text.kyori.*` **no longer compiles**
 
 The relocated Adventure moved into a nested jar at `internal-libs/adventure.jar`, loaded through a child
-classloader. Java's classpath has no nested-jar support, so `javac` cannot reach it. This was deliberate:
-it was importable by accident, dependency scoping was measured and could not fix it, and nesting also
-survives a consumer shading KamiCommon into their own jar.
+classloader. Java's classpath has no nested-jar support, so `javac` cannot reach it. Declaring the
+dependency runtime-only would not have the same effect, because scope metadata cannot conceal bytes that
+are physically present in a jar, and nesting additionally survives a consumer shading KamiCommon into
+their own jar.
 
 If you were importing it, you now either use `VersionedComponent` (which covers building, styling,
 clicking, hovering and sending on every version) or shade your own Adventure. See

@@ -72,8 +72,8 @@ NmsVersion.isWineSpigot();
 > ⚠️ The second rule is new in v5. The old formula gave `26.2` → 2620, which sorted *below* `1.21.11` →
 > 12111. If you stored a v4-computed number for a calendar version, recompute it.
 
-v5 also tolerates trailing non-numeric components, because Paper 26.x reports its version as
-`26.2.build.115-stable`. v4 threw on every 26.x server.
+Trailing non-numeric components are tolerated, because Paper 26.x reports its version as
+`26.2.build.115-stable`.
 
 ## Diagnostics
 

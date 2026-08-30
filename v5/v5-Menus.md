@@ -128,7 +128,7 @@ icon.setClickSound(XSound.ITEM_GOAT_HORN_SOUND_0);
 ```
 
 **An icon does not know its own slot.** The menu assigns it, either through config or through
-`IMenuIconsAccess`. This changed in v4 and catches people out.
+`IMenuIconsAccess`.
 
 Give an icon several builders and it cycles between them every `builderRotateTicks` ticks (default 20).
 

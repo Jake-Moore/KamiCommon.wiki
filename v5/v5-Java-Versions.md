@@ -19,10 +19,8 @@ the only class that touches it, so the split is confined to that one package.
 Call `Database` on Java 8, 9 or 10 and you get an `IllegalStateException` naming your Java version,
 rather than an `UnsupportedClassVersionError` naming a relocated class you cannot search for.
 
-**This requirement is not new in v5.** HikariCP has been Java 11 since before KamiCommon 4.0.0. The
-version v4 shipped is already class-file major 55. What v5 adds is a readable error instead of a
-confusing one. If your plugin uses `Database`, it required Java 11 in v4 too. You may not yet have
-found out yet.
+**This requirement is not new in v5.** HikariCP has been Java 11 since before KamiCommon 4.0.0, so a
+plugin using `Database` already needed Java 11 on v4. What v5 adds is an error message that says so.
 
 `Database` lives in `shared-jar`, which is also what pulls HikariCP in. If you depend on `shared-utils`,
 `standalone-utils` or `spigot-utils`, you do not have HikariCP at all.

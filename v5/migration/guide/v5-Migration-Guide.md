@@ -19,9 +19,8 @@ These classes were moved to a different package, but kept their original names:
 - `com.kamikazejam.kamicommon.modules.commands.CmdModules` → `com.kamikazejam.kamicommon.subsystem.module.commands.CmdModules`
 - `com.kamikazejam.kamicommon.modules.commands.UnmatchedCommand` → `com.kamikazejam.kamicommon.subsystem.module.commands.UnmatchedCommand`
 
-> **Note:** `CitizensIntegration`, `ItemsAdderIntegration` and `MythicMobsIntegration` were listed here
-> in an earlier revision of this guide. They were **removed entirely**, not relocated. See
-> [Integration Removals](#️-breaking-integration-removals). Do not update your imports to point at them.
+> **Note:** `CitizensIntegration`, `ItemsAdderIntegration` and `MythicMobsIntegration` were **removed
+> entirely**, not relocated. See [Integration Removals](#️-breaking-integration-removals).
 
 ## Renamed Classes
 

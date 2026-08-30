@@ -50,8 +50,8 @@ try (Connection conn = db.getConnection();
 db.shutdown();
 ```
 
-Closes the pool and releases the datasource. v4 had no way to close it at all. After this,
-`getConnection()` throws `IllegalStateException`.
+Closes the pool and releases the datasource. After this, `getConnection()` throws
+`IllegalStateException`.
 
 ## Callbacks
 
@@ -68,13 +68,14 @@ com.mysql.cj.jdbc.MysqlDataSource                          (everywhere else)
 ```
 
 So it works whether or not you are running the shaded `spigot-jar`, and whether or not you relocated
-`com.mysql` yourself. v4 hardcoded the relocated name, which failed for non-shaded consumers.
+`com.mysql` yourself.
 
 ## TLS
 
-**KamiCommon does not configure TLS either way.** v4 appeared to set `useSSL=false`, but that property
-map was applied to the config object *after* the datasource had already been constructed, so it never
-took effect. v5 removed the dead code; runtime behaviour is unchanged.
+**KamiCommon does not configure TLS.** Your driver's default applies, and `mysql-connector-j` 26
+defaults `sslMode` to `PREFERRED`. If you need a specific mode, set it on the server or supply your own
+datasource.
 
-What actually applies is your driver's default. `mysql-connector-j` 26 defaults `sslMode` to `PREFERRED`.
-If you need a specific mode, set it on the server or use your own datasource.
+> If you are migrating from v4 and believed KamiCommon disabled SSL, it did not. The property that
+> appeared to do so was applied after the datasource had already been built, so it never took effect.
+> Nothing about your connections changes.

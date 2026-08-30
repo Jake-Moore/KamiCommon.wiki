@@ -31,7 +31,7 @@ carry hover or click events anyway.
 > `CommandSender.sendMessage(Component)`, which is Paper API. Dispatch is on version alone, with no
 > Spigot-versus-Paper guard.
 
-## The bundled copy is sealed, deliberately
+## The bundled copy is sealed
 
 On servers below 1.18.2, KamiCommon ships its own relocated Adventure inside a **nested jar** at
 `internal-libs/adventure.jar`, loaded through a child classloader whose parent is the plugin
@@ -41,10 +41,9 @@ classloader.
 appear in autocomplete, and cannot be reached by reflection from your plugin's classloader. Java's
 classpath has no nested-jar support, so those bytes are not classpath entries at all.
 
-This is not an oversight to work around. Shading Adventure flat made it importable by every consumer,
-and Gradle dependency scoping could not fix that. A consumer compiled against it successfully even with
-the dependency declared runtime-only, because scope metadata cannot hide bytes that are physically
-present. Nesting also survives *you* shading KamiCommon into your own uber jar, which scoping could not.
+The nesting is what makes this hold. Declaring a dependency runtime-only does not hide it, because
+scope metadata cannot conceal bytes that are physically present in a jar. Nesting also survives *you*
+shading KamiCommon into your own uber jar, which a scope declaration would not.
 
 Instances cross the boundary as `VersionedComponent`, which names nothing relocated.
 

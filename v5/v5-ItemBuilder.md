@@ -174,3 +174,4 @@ Giving a **list** makes the icon rotate between materials. Two things behave dif
   `nbt:` block in an existing config is skipped without warning. Apply NBT after `build()` using the
   bundled NBT-API.
 - **Material-load failure throws `IllegalArgumentException`**, where v4 threw `IllegalStateException`.
+  Update any `catch` block that named the old type.
