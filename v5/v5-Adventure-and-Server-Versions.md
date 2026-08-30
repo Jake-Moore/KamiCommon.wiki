@@ -41,7 +41,7 @@ classloader.
 appear in autocomplete, and cannot be reached by reflection from your plugin's classloader. Java's
 classpath has no nested-jar support, so those bytes are not classpath entries at all.
 
-The nesting is what makes this hold. Declaring a dependency runtime-only does not hide it, because
+Nesting enforces this. Declaring a dependency runtime-only does not hide it, because
 scope metadata cannot conceal bytes that are physically present in a jar. Nesting also survives *you*
 shading KamiCommon into your own uber jar, which a scope declaration would not.
 

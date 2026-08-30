@@ -142,8 +142,8 @@ icon.setAutoUpdate(builder -> builder.displayName(
 ```
 
 > ⚠️ **Modifiers must return the `ItemBuilder`.** In v4 they returned `void` and mutated in place. A
-> modifier that mutates and returns nothing no longer has any effect. Returning a value is what lets you
-> swap the prototype.
+> modifier that mutates and returns nothing no longer has any effect. Returning a value lets you swap
+> the prototype.
 
 `StaticIconModifier` receives the builder; `StatefulIconModifier` also receives the previous `ItemStack`,
 the player and the tick.
