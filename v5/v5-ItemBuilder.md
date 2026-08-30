@@ -28,7 +28,7 @@ new ItemBuilder(material)      // new in v5
 ```
 
 Those are the only three constructors. `build()` clones the prototype, applies your changes, and returns
-a fresh stack — it never mutates what you passed in.
+a fresh stack. It never mutates what you passed in.
 
 **The material cannot change after construction.** To switch it, copy your changes onto a new prototype:
 
@@ -68,18 +68,18 @@ ItemBuilder icon = config.parseItemBuilder("myItem");
 
 | key | type | default | notes |
 |---|---|---|---|
-| `material` / `type` | String | — | single-item form. `material` wins if both are present |
-| `materials` / `types` | list of String | — | cycling form, see below |
+| `material` / `type` | String | none | single-item form. `material` wins if both are present |
+| `materials` / `types` | list of String | none | cycling form, see below |
 | `data` | int | `0` | legacy pre-1.13 variant, e.g. wool colour |
 | `amount` | int | item default | |
-| `damage` | int | — | durability damage; not the same as `data` |
-| `name` | String | — | format auto-detected |
-| `lore` | list of String | — | format auto-detected per line |
-| `unbreakable` | boolean | — | |
-| `item-flags` | list of String | — | `XItemFlag` names, case and space tolerant |
-| `enchantments` | section | — | key is the enchantment name, value the level |
+| `damage` | int | none | durability damage; not the same as `data` |
+| `name` | String | none | format auto-detected |
+| `lore` | list of String | none | format auto-detected per line |
+| `unbreakable` | boolean | none | |
+| `item-flags` | list of String | none | `XItemFlag` names, case and space tolerant |
+| `enchantments` | section | none | key is the enchantment name, value the level |
 | `glow` | boolean | `false` | `addGlow` is an accepted alias |
-| `skull-owner` | String | — | |
+| `skull-owner` | String | none | |
 | `hide-attributes` | boolean | nothing hidden | a global default applies on the menu path, see below |
 
 ```yml
@@ -97,7 +97,7 @@ excalibur:
     - HIDE_ENCHANTS
 ```
 
-Names and lore go through format auto-detection — see
+Names and lore go through format auto-detection. See
 [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components#format-detection-for-config-strings).
 
 **`hide-attributes`** behaves differently depending on how the section is loaded. Through
@@ -132,7 +132,7 @@ Giving a **list** makes the icon rotate between materials. Two things behave dif
 | `new ItemBuilder(stack, true)` | `new ItemBuilder(stack.clone())` |
 | `new ItemBuilder(stack)` | `new ItemBuilder(stack.clone())` to keep v4's cloning behaviour |
 | `new IAItemBuilder("ns:id")` | `new ItemBuilder(CustomStack.getInstance("ns:id").getItemStack())` |
-| any `new IBuilder(...)` | none — `IBuilder` is now an interface, not an abstract class |
+| any `new IBuilder(...)` | none. `IBuilder` is now an interface, not an abstract class |
 
 ### Methods
 
@@ -149,10 +149,10 @@ Giving a **list** makes the icon rotate between materials. Two things behave dif
 | `loadTypes(ConfigurationSection)` | `ItemTypeLoader.loadType(section)` |
 | `parseMaterial` / `parseXMaterial` | `ItemTypeLoader.loadTypeByString(String, Integer)` |
 | `loadClone(IBuilder)` | `clone()` or `cloneWithNewPrototype(...)` |
-| `build(Player, int)` | none — material cycling moved to `MenuIcon` |
+| `build(Player, int)` | none. Material cycling moved to `MenuIcon` |
 | `getNbtData()`, `loadNBT(section)` | none |
 | `ConfigurationSection#setItemBuilder(key, b)` | `setItemStack(key, b.build())`, or `put(key, b)` |
-| `ConfigurationSection#getItemBuilder(key)` | `parseItemBuilder(key)` — **not a drop-in**, see below |
+| `ConfigurationSection#getItemBuilder(key)` | `parseItemBuilder(key)`, which is not a drop-in. See below |
 | `StringUtilP.p(player, s)` | `SoftPlaceholderAPI.setPlaceholders(player, s)` |
 
 > ⚠️ **Two methods kept their name and changed their type**, so they break on recompile without an

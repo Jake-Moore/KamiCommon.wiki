@@ -100,7 +100,7 @@ can be shut down.
 ## Dependency Management
 
 - **REMOVED:** Jackson (`jackson-databind`, `jackson-annotations`) and `JacksonUtil`. It was an `api`
-  dependency, so it was on your compile classpath transitively — declare it yourself if you used it
+  dependency, so it was on your compile classpath transitively. Declare it yourself if you used it
 - **REMOVED:** the Citizens, ItemsAdder and MythicMobs integrations and soft dependencies
 
 ## Java 8 floor
@@ -112,6 +112,6 @@ Every module targets Java 8 and publishes metadata saying so, with
 
 ## Deprecated API Cleanup
 
-- **REMOVED:** `ModuleManager.get(Class<T>)` and `KamiPlugin.getModule(Class<M>)` — keep your own
+- **REMOVED:** `ModuleManager.get(Class<T>)` and `KamiPlugin.getModule(Class<M>)`. Keep your own
   reference to the instance
 - **REPLACED:** the `Lang` class, by `KamiCommand.Config`

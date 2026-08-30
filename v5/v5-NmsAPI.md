@@ -15,7 +15,7 @@ NmsAPI.getTeleporter().teleportWithoutEvent(player, location);
 
 ## What it exposes
 
-**Text** — see [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components)
+**Text.** See [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components).
 
 ```java
 VersionedComponentSerializer getVersionedComponentSerializer();   // new in v5
@@ -77,23 +77,23 @@ v5 also tolerates trailing non-numeric components, because Paper 26.x reports it
 
 ## Diagnostics
 
-- `/kc nmsversion` — the detected version and its formatted integer
-- `/kc nmsproviders` — which implementation resolved for each capability
-- `/kc nmstest` — runtime checks that need a player
+- `/kc nmsversion` reports the detected version and its formatted integer
+- `/kc nmsproviders` reports which implementation resolved for each capability
+- `/kc nmstest` runs the checks that need a player
 
 ## What is public API
 
-Types marked `@ApiStatus.Internal` — roughly 60 of them, including `ShimLoader`, `TextBundles`,
-`NmsBundles`, the version providers, and every concrete `VersionedComponent_*` — are dispatch targets
+Roughly 60 types are marked `@ApiStatus.Internal`, including `ShimLoader`, `TextBundles`,
+`NmsBundles`, the version providers, and every concrete `VersionedComponent_*`. They are dispatch targets
 resolved by string. They are `public` because the loader needs them to be, not because you should call
 them. They can be renamed, split or moved between modules without a major version bump.
 
 Two interfaces are deliberately **not** marked internal, because they are the extension points for
 writing your own version module:
 
-- `NmsBundle` — the entry point into one version implementation. Every capability is a `default` method
+- `NmsBundle` is the entry point into one version implementation. Every capability is a `default` method
   that throws, so a module implements only what it ships.
-- `TextBundle` — the text boundary interface.
+- `TextBundle` is the text boundary interface.
 
 > **Do not relocate `com.kamikazejam.kamicommon.nms.bundle.*` or
 > `com.kamikazejam.kamicommon.nms.text.TextBundleImpl_*`** when shading. The lookup is by string name.
@@ -102,6 +102,6 @@ writing your own version module:
 
 | removed | replacement |
 |---|---|
-| `NmsAPI.getEventManager()`, `getEventManagerProvider()`, and the `EventManager` interface | **none** — see the [Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide) |
+| `NmsAPI.getEventManager()`, `getEventManagerProvider()`, and the `EventManager` interface | **none**. See the [Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide) |
 | `nms.util.data.MaterialData` | `XMaterialData`, but it is not a rename |
-| `nms.abstraction.entity.EntityMethodsPre_1_13` | none needed — `getSpawnerType` and `setSpawnerType` are still on `AbstractEntityMethods` |
+| `nms.abstraction.entity.EntityMethodsPre_1_13` | none needed. `getSpawnerType` and `setSpawnerType` are still on `AbstractEntityMethods` |

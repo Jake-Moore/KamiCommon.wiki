@@ -66,7 +66,7 @@ TextPlaceholder.component("item", someComponent);        // value is an existing
 
 The key is the tag name without angle brackets, so `literal("player", ...)` fills `<player>`.
 
-> ⚠️ **Use `literal(...)` for anything a user controls** — names, nicknames, chat input, faction names.
+> ⚠️ **Use `literal(...)` for anything a user controls**, such as names, nicknames, chat input and faction names.
 > The other two parse their value, so a player called `<red>x</red>` could inject formatting. This is the
 > only escape-safe route.
 
@@ -135,7 +135,7 @@ Four factory families, each with five overloads (a single `String`, a `Collectio
 - `fromMiniMessage(...)`
 - `fromLegacyAmpersand(...)`
 - `fromLegacySection(...)`
-- `fromStringParser(...)` — detects the format, see below
+- `fromStringParser(...)`, which detects the format, see below
 
 A config key may hold a `String` or a `List<String>`; a list becomes one line per entry. Anything else
 throws `IllegalArgumentException`.
@@ -146,7 +146,7 @@ PlaceholderAPI translation is **on by default**; turn it off with `setTranslateP
 > containing MiniMessage syntax **will be parsed**. PAPI translation works the same way. For
 > user-controlled values use `TextPlaceholder.literal(...)` on the serializer instead.
 
-`MessageBuilder` still exists and is not deprecated — it is the `String`-based sibling. Use
+`MessageBuilder` still exists and is not deprecated. It is the `String`-based sibling. Use
 `MiniMessageBuilder` for new code.
 
 ## Format detection for config strings
@@ -178,4 +178,4 @@ deprecated in favour of the component forms, as is `KamiPlugin`'s old string log
 
 ## See also
 
-- [Adventure and Server Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Adventure-and-Server-Versions) — which Adventure your server uses, and how to use Adventure directly
+- [Adventure and Server Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Adventure-and-Server-Versions), covering which Adventure your server uses and how to use Adventure directly

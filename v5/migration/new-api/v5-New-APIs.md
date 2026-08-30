@@ -217,22 +217,22 @@ than a list of what exists, follow the topic-page links.
 
 The largest addition in v5. `VersionedComponent` works identically on every server from 1.8.8 to 26.2.
 
-- **ADDED:** `NmsAPI.getVersionedComponentSerializer()` — the entry point
+- **ADDED:** `NmsAPI.getVersionedComponentSerializer()`, the entry point
 - **ADDED:** `VersionedComponentSerializer` with `fromMiniMessage(String)`,
   `fromMiniMessage(String, TextPlaceholder...)`, `fromPlainText`, `fromLegacyAmpersand`,
   `fromLegacySection`, `fromJson`
 - **ADDED:** `VersionedComponent` with `sendTo(...)`, `append`, `click`, `hover`, `decorate`,
   `createInventory`, and five `serialize*` methods
-- **ADDED:** `TextPlaceholder.literal / miniMessage / component` — `literal` is the escape-safe form for
+- **ADDED:** `TextPlaceholder.literal / miniMessage / component`. `literal` is the escape-safe form for
   user input
 - **ADDED:** `ClickAction`, `TextDecoration`
-- **ADDED:** `VersionedComponentUtil` — display name and lore on `ItemMeta`, on any version
+- **ADDED:** `VersionedComponentUtil`, for display name and lore on `ItemMeta`, on any version
 - **ADDED:** `ComponentLogger`, and `KamiPlugin#getColorComponentLogger()`
-- **ADDED:** `MiniMessageBuilder` in `com.kamikazejam.kamicommon.text` — multi-line messages from config,
+- **ADDED:** `MiniMessageBuilder` in `com.kamikazejam.kamicommon.text`, for multi-line messages from config
   with replacements and PlaceholderAPI
-- **ADDED:** `ColoredStringParser.parse(String)` — detects whether a config string is legacy or
+- **ADDED:** `ColoredStringParser.parse(String)`, which detects whether a config string is legacy or
   MiniMessage
-- **ADDED:** `ModernVersionedComponent#asNativeComponent()` — the server's own Adventure component, on
+- **ADDED:** `ModernVersionedComponent#asNativeComponent()`, returning the server's own Adventure component, on
   1.18.2 and above, behind an `instanceof` check
 
 → [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components) ·
@@ -241,7 +241,7 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
 ### Configuration
 
 - **ADDED:** `ConfigSource`, `FileConfigSource`, `StringConfigSource` in
-  `com.kamikazejam.kamicommon.yaml.source` — a config can now be backed by an in-memory YAML string
+  `com.kamikazejam.kamicommon.yaml.source`. A config can now be backed by an in-memory YAML string
 - **ADDED:** `StandaloneConfig(LoggerService, ConfigSource, @Nullable Supplier<InputStream>)`, and the
   matching `KamiConfig` / `KamiConfigExt` / `StandaloneConfigExt` constructors
 - **ADDED:** `YamlDefaultsUtil`, `NodePair` and `YAMLParser`, promoted to public in
@@ -251,7 +251,7 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
 
 ### Redis
 
-- **ADDED:** `RedisConf.fromUrl(String)` — parses `redis://` and `rediss://`, with optional
+- **ADDED:** `RedisConf.fromUrl(String)`, which parses `redis://` and `rediss://`, with optional
   `user:pass@`, port and `/database`
 - **ADDED:** `RedisConf` fields `username` (ACL user), `database` and `ssl`, with matching constructors
   and `RedisConf.of(address, port, username, password)`
@@ -262,7 +262,7 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
 
 ### Database
 
-- **ADDED:** `Database#shutdown()` — closes the connection pool. There was previously no way to close it
+- **ADDED:** `Database#shutdown()`, which closes the connection pool. There was previously no way to close it
 
 → [Database](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Database)
 
@@ -274,7 +274,7 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
 
 ### Tooling
 
-- **ADDED:** `/kc nmsproviders` — shows which NMS implementation resolved for each capability on this
+- **ADDED:** `/kc nmsproviders`, which shows the NMS implementation resolved for each capability on this
   server
 - **ADDED:** `-sources` and `-javadoc` jars on all six published coordinates, and hosted javadoc at
   [docs.jake-moore.dev/KamiCommon](https://docs.jake-moore.dev/KamiCommon/)

@@ -34,7 +34,7 @@ new KamiConfig(this, file, null);
 `KamiConfigExt` is the same thing with extra helpers, and takes the same constructors.
 
 > ⚠️ **Migrating from v4:** the third argument used to be a `boolean addDefaults`. It is now a
-> `@Nullable Supplier<InputStream>`, and "add defaults" simply means "the supplier is not null".
+> `@Nullable Supplier<InputStream>`, and "add defaults" now means "the supplier is not null".
 > `new KamiConfig(plugin, file, false)` becomes `new KamiConfig(plugin, file, null)`, and
 > `new KamiConfig(plugin, file, true)` becomes `new KamiConfig(plugin, file)`.
 
@@ -44,7 +44,7 @@ new KamiConfig(this, file, null);
 StandaloneConfig config = new StandaloneConfig(logger, new File("config.yml"));
 ```
 
-A `LoggerService` is required — create one if you have none.
+A `LoggerService` is required. Create one if you have none.
 
 > ⚠️ **The logger you pass decides which jar your defaults come from.** Bundled defaults are resolved
 > through `logger.getClass().getResourceAsStream(...)`, so a `LoggerService` from a different jar reads
@@ -79,7 +79,7 @@ content starts from an empty document rather than failing.
 
 ## Reacting to reloads
 
-Implement `ConfigObserver` and register it against anything that is an `ObservableConfig` — which
+Implement `ConfigObserver` and register it against anything that is an `ObservableConfig`, which
 includes `KamiConfig`, `KamiConfigExt`, `KamiPlugin`, `AbstractSubsystem` and `StandaloneConfig`.
 
 ```java

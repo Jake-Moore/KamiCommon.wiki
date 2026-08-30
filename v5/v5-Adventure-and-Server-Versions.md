@@ -2,7 +2,7 @@
 
 KamiCommon renders text through [Adventure](https://docs.advntr.dev/) on every supported server, from
 1.8.8 to 26.2, including versions that predate Adventure by years. You do not have to think about which
-one you are on — but if you want to use Adventure in **your own** plugin, you do.
+one you are on. If you want to use Adventure in **your own** plugin, you do.
 
 ## Which Adventure your server uses
 
@@ -11,11 +11,11 @@ There is one dispatch decision, made once from the server version.
 | Server version | Adventure used | Extracts the bundled copy? |
 |---|---|---|
 | below 1.8 | *not supported* | throws at startup |
-| 1.8 – 1.11.x | KamiCommon's bundled copy | yes |
-| 1.12 – 1.15.x | KamiCommon's bundled copy | yes |
+| 1.8 to 1.11.x | KamiCommon's bundled copy | yes |
+| 1.12 to 1.15.x | KamiCommon's bundled copy | yes |
 | 1.16.x | KamiCommon's bundled copy | yes |
-| 1.17 – 1.18.1 | KamiCommon's bundled copy | yes |
-| **1.18.2 – 1.21.3** | **the server's own** | no |
+| 1.17 to 1.18.1 | KamiCommon's bundled copy | yes |
+| **1.18.2 to 1.21.3** | **the server's own** | no |
 | **1.21.4 and up** | **the server's own** | no |
 
 **The boundary is 1.18.2.** From there upward KamiCommon uses Paper's own Adventure, never unpacks
@@ -42,7 +42,7 @@ appear in autocomplete, and cannot be reached by reflection from your plugin's c
 classpath has no nested-jar support, so those bytes are not classpath entries at all.
 
 This is not an oversight to work around. Shading Adventure flat made it importable by every consumer,
-and Gradle dependency scoping could not fix that — a consumer compiled against it successfully even with
+and Gradle dependency scoping could not fix that. A consumer compiled against it successfully even with
 the dependency declared runtime-only, because scope metadata cannot hide bytes that are physically
 present. Nesting also survives *you* shading KamiCommon into your own uber jar, which scoping could not.
 
@@ -98,7 +98,7 @@ If you shade KamiCommon into your own jar, two things must survive:
 
 ## Diagnostics
 
-- `/kc nmsversion` — what version the server reported and what KamiCommon parsed it as
-- `/kc nmsproviders` — which implementations resolved
-- `ShimLoader.leakedToParent()` — must return `false`. `true` means the nested jar has been unpacked into
+- `/kc nmsversion` reports what the server said and what KamiCommon parsed it as
+- `/kc nmsproviders` reports which implementations resolved
+- `ShimLoader.leakedToParent()` must return `false`. `true` means the nested jar has been unpacked into
   loose classes somewhere in your build chain.

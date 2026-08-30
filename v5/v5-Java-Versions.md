@@ -19,9 +19,9 @@ the only class that touches it, so the split is confined to that one package.
 Call `Database` on Java 8, 9 or 10 and you get an `IllegalStateException` naming your Java version,
 rather than an `UnsupportedClassVersionError` naming a relocated class you cannot search for.
 
-**This requirement is not new in v5.** HikariCP has been Java 11 since before KamiCommon 4.0.0 — the
+**This requirement is not new in v5.** HikariCP has been Java 11 since before KamiCommon 4.0.0. The
 version v4 shipped is already class-file major 55. What v5 adds is a readable error instead of a
-confusing one. If your plugin uses `Database`, it required Java 11 in v4 too; you may simply not have
+confusing one. If your plugin uses `Database`, it required Java 11 in v4 too. You may not yet have
 found out yet.
 
 `Database` lives in `shared-jar`, which is also what pulls HikariCP in. If you depend on `shared-utils`,
@@ -34,7 +34,7 @@ There is no Java-version choice to make and no Minecraft-version choice either. 
 what you are building, never by which JVM or which server version you are on.
 
 Cross-version support is handled at runtime instead. `spigot-nms` ships an implementation for every
-supported Minecraft version, each targeting the JVM that version required — Java 8 through 1.16.5, 16
+supported Minecraft version, each targeting the JVM that version required: Java 8 through 1.16.5, 16
 for 1.17, 17 through 1.20.4, 21 from 1.20.5, and 25 for 26.x. They are loaded by name at runtime, so a
 1.8.8 server never loads the class built for 26.x and never needs a JVM that could read it.
 

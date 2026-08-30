@@ -4,7 +4,7 @@
 Available in `shared-jar` and its inheritors (`standalone-jar`, `spigot-jar`).
 
 KamiCommon wraps [Lettuce](https://lettuce.io/) with a connection cache, a reconnect monitor, and a
-pub/sub channel API. Everything is plain `String` — see [Migrating from v4](#migrating-from-v4).
+pub/sub channel API. Everything is plain `String`. See [Migrating from v4](#migrating-from-v4).
 
 ## Connecting
 
@@ -32,7 +32,7 @@ rediss://username:password@host        (TLS)
 ```
 
 **Credentials must be written with a colon.** `redis://value@host` is rejected rather than guessed at,
-because Lettuce reads a colon-less value as the *password* — so `redis://myuser@host` against a server
+because Lettuce reads a colon-less value as the *password*, so `redis://myuser@host` against a server
 with `requirepass` set would connect happily as `default` while you believed you were `myuser`. Write
 `username:password@` for an ACL user, or `:password@` for a password alone.
 
@@ -98,7 +98,7 @@ Instances are shared. Every caller passing an equal `RedisConf` receives the **s
 connection closes only once the last holder has called `shutdown()`. A plugin shutting down therefore no
 longer takes the connection away from anything else in the same JVM.
 
-Once the connection really is closed, that instance is spent — call `RedisConnector.getAPI(...)` again
+Once the connection really is closed, that instance is spent. Call `RedisConnector.getAPI(...)` again
 rather than reusing the reference.
 
 > `getAPI(conf, logger)` only uses your logger if that call is the one that creates the client. A cached
@@ -106,7 +106,7 @@ rather than reusing the reference.
 
 ## Migrating from v4
 
-Jackson was removed, so channels no longer serialize objects — everything is a `String`.
+Jackson was removed, so channels no longer serialize objects. Everything is a `String`.
 
 | v4 | v5 |
 |---|---|
@@ -125,7 +125,7 @@ compile.
 Two consequences that are easy to miss:
 
 - **Jackson left your compile classpath.** It was an `api` dependency of `shared-jar` in v4, so it was
-  available transitively. If you used Jackson without declaring it yourself, declare it now. Note that
+  available transitively. If you used Jackson without declaring it yourself, declare it now.
   the old `JacksonUtil` configured a fields-only visibility checker, so a bare `new ObjectMapper()` will
   not produce identical JSON.
 - **Malformed payloads are no longer reported.** v4 caught and logged deserialization failures. Now that

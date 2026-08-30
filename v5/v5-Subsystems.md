@@ -58,14 +58,14 @@ you need it later; there is no lookup by class.
 ## Lifecycle
 
 1. config is loaded
-2. `onEnable()` — register your listeners, tasks and commands here
+2. `onEnable()`, where you register your listeners, tasks and commands
 3. `onDisable()`
 
 A module can be disabled and re-enabled, and goes through the whole cycle again. Config reloads do
 **not** re-run `onEnable`, so parse config values in a `ConfigObserver` rather than in `onEnable`.
 
 > **Migrating from v4:** `Module#onConfigLoaded(ModuleConfig)` was removed. Register a `ConfigObserver`
-> instead — see [Configuration System](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Config-System).
+> instead. See [Configuration System](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Config-System).
 
 ## Registration helpers
 
@@ -104,7 +104,7 @@ With `getName()` returning `CustomEnchants`, the resource must be at exactly:
 com/myplugin/modules/CustomEnchantsModule.yml
 ```
 
-**All of a plugin's module resources live in that one folder**, flat — the subsystem's own Java package
+**All of a plugin's module resources live in that one folder**, flat. The subsystem's own Java package
 is not part of the path. Features work the same way with `getFeatureYmlPath()` and a `Feature.yml`
 suffix.
 

@@ -40,8 +40,9 @@ on what you are building and whether you intend to shade.
 
 | I am building… | use | notes |
 |---|---|---|
-| a Spigot plugin, and I want to **shade** KamiCommon into my jar | **`spigot-utils`** | the recommended path. ~400 KB. You must relocate its transitives yourself |
-| a Spigot plugin, and the **KamiCommon plugin will be on the server** | **`spigot-jar`** | scope it `provided` / `compileOnly` and add `depend: [KamiCommon]` to your `plugin.yml` |
+| a Spigot plugin, shading a **smaller** set into my jar | **`spigot-utils`** | roughly 400 KB. You relocate its transitives yourself |
+| a Spigot plugin, where the **KamiCommon plugin is on the server** | **`spigot-jar`** | scope it `provided` / `compileOnly` and add `depend: [KamiCommon]` to your `plugin.yml` |
+| a Spigot plugin, shading the **whole toolkit** into my jar | **`spigot-jar`** | everything in one dependency, already relocated. Larger, and you take all of it |
 | a standalone Java app needing config, Redis, RabbitMQ or MySQL | **`standalone-jar`** | pulls in `shared-jar` |
 | a standalone Java app needing only config and utilities | **`standalone-utils`** | no database or messaging dependencies |
 | a library shared between a plugin and a backend | **`shared-utils`** | the common base with no Spigot and no heavy dependencies |
@@ -49,10 +50,9 @@ on what you are building and whether you intend to shade.
 `shared-jar` is the database and messaging layer, and is normally reached transitively rather than
 declared directly.
 
-**`spigot-jar` and `spigot-utils` are not alternatives of equal standing.** They are two deployment
-models. Read
-[Modules and Shading](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Modules-and-Shading) before
-choosing, because each obliges you to do something different at runtime.
+**All three Spigot options are supported**, and each obliges you to do something different at runtime.
+Read [Modules and Shading](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Modules-and-Shading) before
+choosing.
 
 ## 3. Add the dependency
 
@@ -83,9 +83,9 @@ implementation "com.kamikazejam.kamicommon:{MODULE}:{VERSION}"
 
 Only three shapes are published, and anything else is skipped by the release pipeline:
 
-- `5.0.0` — a release, from `maven-releases`
-- `5.0.0-alpha.NN` — a pre-release, also from `maven-releases`
-- anything ending `-SNAPSHOT` — from `maven-snapshots`
+- `5.0.0`, a release, from `maven-releases`
+- `5.0.0-alpha.NN`, a pre-release, also from `maven-releases`
+- anything ending `-SNAPSHOT`, from `maven-snapshots`
 
 > ⚠️ **Do not use `spigot-jar` `5.0.0-alpha.37` through `5.0.0-alpha.39`.** Those three published
 > Gradle metadata declaring `org.gradle.jvm.version = 25`, so no Gradle consumer running a JDK below 25
@@ -104,7 +104,7 @@ public class YourPlugin extends KamiPlugin {
     @Override
     public void onEnableInner() {
         SpigotUtilsSource.onEnable(this);   // if you shaded spigot-utils
-        // PluginSource.onEnable(this);     // if you shaded spigot-jar instead
+        // PluginSource.onEnable(this);     // if you shaded spigot-jar
     }
 
     @Override
@@ -116,7 +116,7 @@ public class YourPlugin extends KamiPlugin {
 ```
 
 `KamiPlugin.onEnable()` and `onDisable()` are `final`, so you always override `onEnableInner()` and
-`onDisableInner()` — both are abstract, and your class will not compile without them.
+`onDisableInner()`. Both are abstract, and your class will not compile without them.
 
 If you are depending on the **KamiCommon plugin** being installed on the server, you call neither
 source class; the plugin does it. Just implement the two inner methods.
@@ -124,8 +124,8 @@ source class; the plugin does it. Just implement the two inner methods.
 ## Where to go next
 
 **Start here**
-- [Modules and Shading](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Modules-and-Shading) — which artifact, and what shading obliges you to do
-- [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions) — the Java 8 floor and its one exception
+- [Modules and Shading](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Modules-and-Shading), covering which artifact to pick and what shading obliges you to do
+- [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions), covering the Java 8 floor and its one exception
 
 **Migrating**
-- [v5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide) — upgrading from v4
+- [v5 Migration Guide](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Migration-Guide), for upgrading from v4

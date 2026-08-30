@@ -60,10 +60,10 @@ icons.setMenuClick("exit", data -> data.getPlayer().closeInventory());
 | key | type | default | notes |
 |---|---|---|---|
 | `title` | String | falls back to `name`, then a space | format auto-detected |
-| `name` | String | — | fallback for `title` only |
-| `type` | String | — | an `InventoryType` name. Tried **first**; an invalid value logs a warning and falls through to rows |
-| `rows` | int | — | used when `type` is absent or invalid |
-| `row` | int | — | alias, checked after `rows` |
+| `name` | String | none | fallback for `title` only |
+| `type` | String | none | an `InventoryType` name. Tried **first**; an invalid value logs a warning and falls through to rows |
+| `rows` | int | none | used when `type` is absent or invalid |
+| `row` | int | none | alias, checked after `rows` |
 | `filler` | section | default filler | a full icon section; its id is forced to `filler` |
 | `icons` | section | **required** | |
 
@@ -81,7 +81,7 @@ if none resolve.
 | `enabled` | boolean | `true` | a disabled icon is never placed |
 | `typeCycleTicks` | int | `20` | ticks between materials, only meaningful with several |
 
-### Slot — first match wins
+### Slot, first match wins
 
 | key | type | notes |
 |---|---|---|
@@ -108,7 +108,7 @@ Three behaviours worth repeating here, because menus are where they bite:
 - **`data` is ignored for multi-material icons**, so legacy variants cannot be expressed in a cycling
   list.
 - **`hide-attributes` falls back to a global default of `true`** when absent, and the v4 spelling
-  `hideAttributes` is no longer read at all — an old config silently takes the global default.
+  `hideAttributes` is no longer read at all, so an old config silently takes the global default.
 
 `name` and `lore` go through format auto-detection, so `&6` codes and MiniMessage both work, but not in
 the same line. See
@@ -134,4 +134,4 @@ SimpleMenuLoader.loadMenu(config, "myMenu")
 
 `PaginatedMenuLoader` takes an optional `PaginationLayout`; without one it uses
 `PaginatedMenuLoader.Config`'s default. Icons defined in the `icons` section are static furniture on
-every page — the paged contents are added from code with `modifyPageIcons(...)`.
+every page. The paged contents are added from code with `modifyPageIcons(...)`.

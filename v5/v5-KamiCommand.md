@@ -59,7 +59,7 @@ context.getLabel()             // the alias actually typed
 
 > **Migrating from v4:** `perform()` gained this parameter. `sender` becomes `context.getSender()`,
 > `args` becomes `context.getArgs()`. `execute(...)` also gained a `String label` parameter and is now
-> `final` — override `perform`, not `execute`.
+> `final`. Override `perform`, not `execute`.
 
 `getLabel()` is new in v5 and is what the help title and page-flip arrows use, so a command reached
 through two aliases produces the right text for each.
@@ -97,16 +97,16 @@ anything after a concatenating parameter throws `IllegalStateException`.
 
 A `Type<T>` turns a string argument into a Java object and supplies tab completions. These ship:
 
-**Primitives** — `TypeString`, `TypeStringConfirmation`, `TypeByte`, `TypeShort`, `TypeInteger`,
+**Primitives.** `TypeString`, `TypeStringConfirmation`, `TypeByte`, `TypeShort`, `TypeInteger`,
 `TypeLong`, `TypeFloat`, `TypeDouble`, `TypeBooleanTrue` (true/false), `TypeBooleanOn` (on/off),
 `TypeBooleanYes` (yes/no)
 
-**Senders** — `TypePlayer`, `TypeOfflinePlayer`, `TypeSender`
+**Senders.** `TypePlayer`, `TypeOfflinePlayer`, `TypeSender`
 
-**Bukkit** — `TypeWorld`, `TypeMaterial`, `TypeXMaterial`, `TypeGameMode`, `TypeEnchantment`,
+**Bukkit.** `TypeWorld`, `TypeMaterial`, `TypeXMaterial`, `TypeGameMode`, `TypeEnchantment`,
 `TypePotionEffectType`, `TypePermission`, `TypeColor`, `TypeNamespacedKey`
 
-**Other** — `TypeRange`, `TypeDate`, `TypeTimeZone`, `TypeUUID`
+**Other.** `TypeRange`, `TypeDate`, `TypeTimeZone`, `TypeUUID`
 
 All are singletons reached with `get()`. `TypeRange.get(min, max)`, `TypeMaterial.get(exclusions...)`
 and `TypeXMaterial.get(exclusions...)` take arguments. `TypePlayer` hides vanished players.
@@ -141,7 +141,7 @@ public class TypeArena extends TypeAbstract<Arena> {
 }
 ```
 
-Throwing `KamiCommonException` is the correct way to reject input — the framework catches it and sends
+Throwing `KamiCommonException` is the correct way to reject input. The framework catches it and sends
 your message to the player. Never return `null`.
 
 Tab completions are prefix-filtered for you. Override `shouldShowAllTabCompletions()` to return `true`
@@ -150,7 +150,7 @@ if you have already filtered them yourself.
 > **Migrating from v4:** `KamiCommonException.addMsg(String)` is deprecated. Use
 > `addMsgFromMiniMessage(String)`, `addMsgFromLegacyColors(String)` or `addMsg(VersionedComponent)`.
 > `getKMessage()` is now `getComponent()`. On the abstract types, `extractErrorMessage` is now
-> `extractErrorMessageMini` — the old name still compiles as a new method and is never called.
+> `extractErrorMessageMini`. The old name still compiles as a new method and is never called.
 
 ## Requirements
 
@@ -217,14 +217,14 @@ CommandPaging.getPage(this, lines, page, "Arenas").forEach(line -> line.sendTo(s
 ```
 
 Page height defaults to 9 for players and 50 for console; pass an explicit height with the five-argument
-overload. Call it synchronously inside `perform` — it reads the live `CommandContext`.
+overload. Call it synchronously inside `perform`, because it reads the live `CommandContext`.
 
 Clickable next and previous arrows appear automatically **if** your command has a parameter literally
 named `"page"` and every parameter before it has a default value.
 
 > **Migrating from v4:** these methods moved off `Txt` and the argument order changed.
 > `Txt.titleizedPageTitle(title, pageCount, pageNum, ...)` is now
-> `CommandPaging.titleizedPageTitle(command, title, pageNum, pageCount)` — **`pageNum` and `pageCount`
+> `CommandPaging.titleizedPageTitle(command, title, pageNum, pageCount)`. **`pageNum` and `pageCount`
 > are transposed**, and both are `int`, so a mechanical port compiles and silently reverses your page
 > counter.
 
@@ -236,7 +236,7 @@ permission-denied message. `KamiCommandHelp.Config` covers the help title, `Comm
 pagination arrows and title, and `TypeAbstractChoice.Config` the "no match" and "ambiguous" errors.
 
 All values are **MiniMessage**. Accessors that hold MiniMessage text carry a `Mini` suffix, so
-`KamiCommand.Config` is uniformly suffixed while the others are mixed — `KamiCommandHelp.Config` has
+`KamiCommand.Config` is uniformly suffixed while the others are mixed. `KamiCommandHelp.Config` has
 plain `setHelpTitleFormat`, and `CommandPaging.Config` has both `setBackIcon` and
 `setActiveIconColorMini`.
 

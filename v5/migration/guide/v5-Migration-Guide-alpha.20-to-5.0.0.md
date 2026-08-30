@@ -55,7 +55,7 @@ clicking, hovering and sending on every version) or shade your own Adventure. Se
 
 ### New text APIs in this window
 
-- **ADDED:** `MiniMessageBuilder` in `com.kamikazejam.kamicommon.text` — multi-line messages, config
+- **ADDED:** `MiniMessageBuilder` in `com.kamikazejam.kamicommon.text`, for multi-line messages, config
   loading, replacements and PlaceholderAPI in one object
 - **ADDED:** `ComponentLogger`, and `KamiPlugin#getColorComponentLogger()`. The old string logger getter
   is deprecated
@@ -77,7 +77,8 @@ Moved to `TextUtil` in `shared-utils`: `capitalize(String)` and `IntegerToRomanN
 `r(String[], String, String)`, all three `rt(...)` overloads, `listToString(List<String>)`, both
 `combine(...)` overloads, and `subList(String[], int, int)`.
 
-- **REMOVED:** `StringUtilP.p(player, s)` — **USE:** `SoftPlaceholderAPI.setPlaceholders(player, s)`,
+- **REMOVED:** `StringUtilP.p(player, s)`
+    - **USE:** `SoftPlaceholderAPI.setPlaceholders(player, s)`,
   plus `LegacyColors.t(s)` if you also wanted colours
 
 ## ⚠️ BREAKING Configuration Changes
@@ -120,7 +121,7 @@ See [Configuration System](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Conf
 
 The connection cache never worked before: `RedisConnector` keyed its maps on `RedisConf`, which had only
 identity equality, so every `getAPI(...)` built another client with its own connections and threads.
-Adding value semantics makes the documented reuse real, and that meant `shutdown()` had to change — one
+Adding value semantics makes the documented reuse real, and that meant `shutdown()` had to change. One
 caller closing the connection would otherwise take it away from every other caller in the same JVM. The
 client now closes only when its last holder releases it, and a spent instance must be re-fetched with
 `RedisConnector.getAPI(...)`.
@@ -142,7 +143,7 @@ See [Redis](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Redis).
 - **ADDED:** an explicit Java 11 guard, throwing `IllegalStateException` naming your Java version rather
   than an `UnsupportedClassVersionError` naming a relocated class
 - **CHANGED:** the MySQL driver class is now detected rather than hardcoded, so non-shaded consumers work
-- **REMOVED:** the `useSSL=false` property map — it was applied after the datasource was constructed and
+- **REMOVED:** the `useSSL=false` property map. It was applied after the datasource was constructed and
   never took effect, so runtime behaviour is unchanged
 
 See [Database](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Database).
@@ -207,7 +208,7 @@ KamiMap, KamiSet, KamiTreeSet}`, `util/data/{ANSI, Pair, SimpleStringCoder, TriS
 - **REMOVED Class:** `nms.abstraction.entity.EntityMethodsPre_1_13`
     - Only code naming the type breaks. `getSpawnerType` and `setSpawnerType` are still declared on
       `AbstractEntityMethods`
-- **REMOVED:** NBT support on `ItemBuilder` — `getNbtData()`, `loadNBT(ConfigurationSection)` and the
+- **REMOVED:** NBT support on `ItemBuilder`: `getNbtData()`, `loadNBT(ConfigurationSection)` and the
   `nbt:` config section
     - Apply NBT after `build()` using the bundled NBT-API. An `nbt:` block in an existing config is
       ignored, and now logs a warning naming the config path

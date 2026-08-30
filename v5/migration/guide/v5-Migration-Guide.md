@@ -20,7 +20,7 @@ These classes were moved to a different package, but kept their original names:
 - `com.kamikazejam.kamicommon.modules.commands.UnmatchedCommand` → `com.kamikazejam.kamicommon.subsystem.module.commands.UnmatchedCommand`
 
 > **Note:** `CitizensIntegration`, `ItemsAdderIntegration` and `MythicMobsIntegration` were listed here
-> in an earlier revision of this guide. They were **removed entirely**, not relocated — see
+> in an earlier revision of this guide. They were **removed entirely**, not relocated. See
 > [Integration Removals](#️-breaking-integration-removals). Do not update your imports to point at them.
 
 ## Renamed Classes
@@ -67,7 +67,7 @@ These classes were renamed, and possibly relocated as well:
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.oneclick.OneClickMenuOptions.OneClickMenuOptionsModification`
 - **REMOVED:** Sub Class `com.kamikazejam.kamicommon.menu.api.struct.paginated.PaginatedMenuOptions.PaginatedMenuOptionsModification`
 - **REMOVED Class:** `com.kamikazejam.kamicommon.nms.util.data.MaterialData` (from `spigot-nms`)
-    - Removal from prior deprecation. `XMaterialData` replaces it, but **this is not a rename** — five
+    - Removal from prior deprecation. `XMaterialData` replaces it, but **this is not a rename**. Five
       things differ:
 
     | `MaterialData` (removed) | `XMaterialData` (replacement) |
@@ -76,7 +76,7 @@ These classes were renamed, and possibly relocated as well:
     | `MaterialData(Material)`, `MaterialData(Material, byte)` | **no `org.bukkit.Material` constructor** |
     | `MaterialData(XMaterial, byte)` | `XMaterialData(XMaterial, int)` |
     | `toMaterialData()` | **no equivalent** |
-    | `getXMaterialFromMaterial()` | **no equivalent** — it is now just `getMaterial()` |
+    | `getXMaterialFromMaterial()` | **no equivalent**. It is now just `getMaterial()` |
 
     - `getMaterial()` keeps its name and changes its return type, so it breaks at compile time. The fix
       is `getMaterial().parseMaterial()`. To construct from a Bukkit `Material`, go through
@@ -100,11 +100,11 @@ These classes were renamed, and possibly relocated as well:
   abstraction was seven lines, so here it is to reimplement:
 
 ```java
-// 1.8.x — no off-hand exists, so PlayerInteractEvent has no getHand()
+// 1.8.x has no off-hand, so PlayerInteractEvent has no getHand()
 boolean verifyHandiness(PlayerInteractEvent e) { return e.getAction() != Action.PHYSICAL; }
 boolean verifyHandiness(BlockPlaceEvent e)     { return true; }
 
-// 1.9+ — dual wielding makes these events fire twice
+// 1.9+ dual wielding makes these events fire twice
 boolean verifyHandiness(PlayerInteractEvent e) { return e.getHand() == null || e.getHand() == EquipmentSlot.HAND; }
 boolean verifyHandiness(BlockPlaceEvent e)     { return e.getHand() == EquipmentSlot.HAND; }
 ```
@@ -439,7 +439,7 @@ In addition, the `KamiPlugin` class was updated to remove its custom config mana
 
 ## ⚠️ BREAKING CachedConfig Changes
 
-The objective of the cached config classes were to more easily provide a framework for a class that contains cached config data. This system in v4 worked, but it quickly fell apart under the new `ConfigObserver`/`ObservableConfig` model, and with the addition of Features.
+The cached config classes provide a framework for a class that holds cached config data. This system in v4 worked, but it quickly fell apart under the new `ConfigObserver`/`ObservableConfig` model, and with the addition of Features.
 
 The following changes were made:
 
@@ -650,11 +650,11 @@ two so you only read what applies to you.
 **Coming from 4.0.0?** The changes after alpha.20 are mostly new capability rather than renames, so they
 are documented as topic pages:
 
-- [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components) —
+- [Text and Components](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Text-and-Components).
   `VersionedComponent` replaced coloured `String`s across the item, menu and command APIs. **This is the
   change most likely to block a port.**
 - [Adventure and Server Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Adventure-and-Server-Versions)
-- [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions) — every module now
+- [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions). Every module now
   targets Java 8
 - [Redis](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Redis) and
   [Database](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Database)

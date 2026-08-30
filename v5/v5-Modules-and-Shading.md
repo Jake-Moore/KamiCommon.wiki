@@ -1,7 +1,7 @@
 # Modules and Shading
 
-Six modules are published, all under `com.kamikazejam.kamicommon`. Five of them are meant to be shaded
-into your own jar. One is not.
+Six modules are published, all under `com.kamikazejam.kamicommon`. All six can be shaded. Which one you
+want depends on how much of the toolkit you need and how you intend to deploy.
 
 ## The inheritance chain
 
@@ -21,11 +21,12 @@ database and messaging APIs are available in it but not in `spigot-utils`.
 
 ## `spigot-utils` versus `spigot-jar`
 
-This is the first decision you make and the two are not interchangeable.
+This is the first decision you make. There are three ways to go, and all three are supported.
 
-### `spigot-utils` — shade it
+### Shade `spigot-utils` for a smaller payload
 
-The recommended path if you do not want your users installing a second plugin. Roughly 400 KB.
+Roughly 400 KB, and the option to reach for when you want the plugin API without the database and
+messaging layers.
 
 ```java
 public class YourPlugin extends KamiPlugin {
@@ -47,14 +48,29 @@ plugin that carries a different version of the same library.
 > A jar built against `spigot-utils` without shading is unlikely to work on a server, whether or not the
 > KamiCommon plugin is installed.
 
-### `spigot-jar` — depend on it, do not shade it
+### Depend on `spigot-jar` when the plugin is already on the server
 
-The KamiCommon plugin. Install it on the server, scope the dependency `provided` (Maven) or
-`compileOnly` (Gradle), and add `depend: [KamiCommon]` to your `plugin.yml`.
+Install the KamiCommon plugin, scope the dependency `provided` (Maven) or `compileOnly` (Gradle), and
+add `depend: [KamiCommon]` to your `plugin.yml`. Nothing is shaded into your jar and your build stays
+small.
 
-`spigot-jar` publishes **zero transitive dependencies**. Everything is already flattened and relocated
-inside it, which is exactly why you cannot pick pieces out of it. It can be shaded, but you inherit all
-19 MB and cannot exclude anything.
+### Shade `spigot-jar` for the whole toolkit
+
+Everything KamiCommon offers, in one dependency, with no second plugin for your users to install and no
+relocation work for you. This is a supported and well-tested path.
+
+The trade is size and granularity. `spigot-jar` publishes **zero transitive dependencies** because
+everything is already flattened and relocated inside it, so you take all 19 MB and cannot exclude
+individual libraries. Wire it up the same way as `spigot-utils`, using `PluginSource` instead:
+
+```java
+public class YourPlugin extends KamiPlugin {
+    @Override
+    public void onEnableInner()  { PluginSource.onEnable(this); }
+    @Override
+    public void onDisableInner() { PluginSource.onDisable(); }
+}
+```
 
 ## What is relocated
 

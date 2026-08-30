@@ -100,7 +100,7 @@ modifyIcons(Consumer<IMenuIconsAccess<M>>)
 ```
 
 > The plain `title(String)` and `title(MenuTitleProvider)` overloads are deprecated, and a bare lambda is
-> ambiguous between them — cast to `(ComponentMenuTitleProvider)` if you hit that.
+> ambiguous between them. Cast to `(ComponentMenuTitleProvider)` if you hit that.
 
 ## After building
 
@@ -197,5 +197,5 @@ Empty slots are filled automatically. To change or disable:
 
 ## See also
 
-- [Menu Configuration](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Menu-Config) — loading a menu from YAML
+- [Menu Configuration](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Menu-Config), for loading a menu from YAML
 - [ItemBuilder](https://github.com/Jake-Moore/KamiCommon/wiki/v5-ItemBuilder)
