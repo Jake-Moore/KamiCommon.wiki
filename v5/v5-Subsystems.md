@@ -109,8 +109,10 @@ is not part of the path. Features work the same way with `getFeatureYmlPath()` a
 suffix.
 
 > ⚠️ **You must override these two methods.** They return `null` by default, and a subsystem resolving
-> its config dereferences the result. A plugin that skips this gets a `NullPointerException` at
-> registration. A missing resource file throws too, naming the path it looked for.
+> its config fails a null check naming the method to override. A missing resource file fails the same
+> way, naming the path it looked for. Both are caught and logged by the subsystem manager as
+> `Can not register the module: <name>` with a stack trace, so the plugin still enables and the
+> subsystem never runs. Check your console if a subsystem is silently absent.
 
 On the server, the config lands at `plugins/<plugin>/modules/<name>.yml`. Override
 `getConfigFileDestination()` or `getConfigResourcePath()` on an individual subsystem to change either

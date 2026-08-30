@@ -69,7 +69,7 @@ ItemBuilder icon = config.parseItemBuilder("myItem");
 | key | type | default | notes |
 |---|---|---|---|
 | `material` / `type` | String | none | single-item form. `material` wins if both are present |
-| `materials` / `types` | list of String | none | cycling form, see below |
+| `materials` / `types` | list of String | none | **menu icons only**, see below |
 | `data` | int | `0` | legacy pre-1.13 variant, e.g. wool colour |
 | `amount` | int | item default | |
 | `damage` | int | none | durability damage; not the same as `data` |
@@ -109,10 +109,15 @@ The v4 spelling `hideAttributes` is no longer read on either path.
 
 ### Cycling materials
 
-Giving a **list** makes the icon rotate between materials. Two things behave differently in list form:
+The list forms are read by `MenuIconLoader` only, so they work on a menu icon and not through
+`ItemBuilder.load(...)` or `parseItemBuilder(...)`. A section defining only `materials:` throws
+`IllegalArgumentException` when loaded as a plain item.
 
-- an invalid material name is **silently dropped**, where the single form throws `IllegalArgumentException`
-- **`data` is ignored entirely**, so legacy variants cannot be expressed in a cycling list
+Giving a list makes the icon rotate between materials. Accepted keys, in precedence order:
+`materials`, `material` as a list, `types`, `types` as a list.
+
+An invalid material name in a list is **dropped with a warning** naming the config path, where the
+single form throws `IllegalArgumentException`.
 
 ## Migrating from v4
 
@@ -150,7 +155,7 @@ Giving a **list** makes the icon rotate between materials. Two things behave dif
 | `parseMaterial` / `parseXMaterial` | `ItemTypeLoader.loadTypeByString(String, Integer)` |
 | `loadClone(IBuilder)` | `clone()` or `cloneWithNewPrototype(...)` |
 | `build(Player, int)` | none. Material cycling moved to `MenuIcon` |
-| `getNbtData()`, `loadNBT(section)` | none |
+| `getNbtData()` | none |
 | `ConfigurationSection#setItemBuilder(key, b)` | `setItemStack(key, b.build())`, or `put(key, b)` |
 | `ConfigurationSection#getItemBuilder(key)` | `parseItemBuilder(key)`, which is not a drop-in. See below |
 | `StringUtilP.p(player, s)` | `SoftPlaceholderAPI.setPlaceholders(player, s)` |
@@ -165,13 +170,11 @@ Giving a **list** makes the icon rotate between materials. Two things behave dif
 
 ### Behaviour changes with no signature change
 
-- **Config values of the wrong type are ignored, not coerced.** `amount: "3"` as a string now yields
-  amount 1 silently; v4 coerced it.
 - **`setUnbreakable(true)` no longer adds `HIDE_UNBREAKABLE` for you.** Add it yourself if you want it.
-- **`hideAttributes()` now hides `HIDE_ADDITIONAL_TOOLTIP` instead of `HIDE_POTION_EFFECTS`**, so potion
-  items show their effect list where they used to hide it.
-- **NBT support was removed.** `getNbtData()`, `loadNBT(...)` and the `nbt:` config section are gone. An
-  `nbt:` block in an existing config is skipped without warning. Apply NBT after `build()` using the
-  bundled NBT-API.
+- **`hideAttributes()` now names `HIDE_ADDITIONAL_TOOLTIP` instead of `HIDE_POTION_EFFECTS`.** XSeries
+  maps these to the same flag, so behaviour is unchanged.
+- **NBT support was removed.** `getNbtData()` and the `nbt:` config section are gone. An `nbt:` block in
+  an existing config is ignored, with a warning naming the config path. Apply NBT after `build()` using
+  the bundled NBT-API.
 - **Material-load failure throws `IllegalArgumentException`**, where v4 threw `IllegalStateException`.
   Update any `catch` block that named the old type.

@@ -39,24 +39,20 @@ for 1.17, 17 through 1.20.4, 21 from 1.20.5, and 25 for 26.x. They are loaded by
 Run `/kc nmsversion` on a server to see what it detected, and `/kc nmsproviders` to see which
 implementations resolved.
 
-## ⚠️ Broken metadata in alpha.37 through alpha.39
+## Alpha versions
 
-Three published versions of `spigot-jar` declare `org.gradle.jvm.version = 25` in their Gradle module
-metadata while their bytecode is Java 21. **No Gradle consumer running a JDK below 25 can resolve them.**
+The Java 8 floor arrived in `5.0.0-alpha.40`. Alphas before that declare a higher version in their
+Gradle module metadata, and a Gradle consumer cannot resolve a module that declares a JVM version above
+the one it is running.
 
-| version | declares |
+| `spigot-jar` version | declares |
 |---|---|
-| `5.0.0-alpha.36` | 21 |
-| `5.0.0-alpha.37` | **25** |
-| `5.0.0-alpha.38` | **25** |
-| `5.0.0-alpha.39` | **25** |
+| up to `5.0.0-alpha.36` | 21 |
+| `5.0.0-alpha.37` to `5.0.0-alpha.39` | 25 |
 | `5.0.0-alpha.40` and later | 8 |
 
-`alpha.40` is also where the Java 8 lowering landed, so it is the first version that is both resolvable
-below JDK 25 and loadable on a 1.8.x server.
-
-Maven consumers are unaffected, because `jvm.version` is a Gradle-only attribute. Use `alpha.40` or
-later.
+So `alpha.40` is the first pre-release that both resolves on any JDK and loads on a 1.8.x server. Maven
+consumers are unaffected either way, because `jvm.version` is a Gradle-only attribute.
 
 ## Building KamiCommon itself
 

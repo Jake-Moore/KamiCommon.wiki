@@ -57,12 +57,12 @@ context.getArgs()              // raw arguments
 context.getLabel()             // the alias actually typed
 ```
 
-> **Migrating from v4:** `perform()` gained this parameter. `sender` becomes `context.getSender()`,
-> `args` becomes `context.getArgs()`. `execute(...)` also gained a `String label` parameter and is now
-> `final`. Override `perform`, not `execute`.
+> **Migrating from v4:** `execute(...)` gained a `String label` parameter and is now `final`. Override
+> `perform`, not `execute`. The `CommandContext` parameter on `perform()` is not new; it arrived in v4.
 
-`getLabel()` is new in v5. It is used internally for the help title and the page-flip arrows, so a
-command reached through two aliases renders correctly under each one.
+`getLabel()` is new in v5. It is used internally for the help title, so a command reached through two
+aliases renders the right title under each one. The page-flip arrows build their command from aliases
+rather than from the label.
 
 ## Parameters
 
@@ -89,9 +89,10 @@ of `null` is legal and different from having no default.
 Ordering is enforced. A required parameter after an optional one throws `IllegalArgumentException`, and
 anything after a concatenating parameter throws `IllegalStateException`.
 
-> **Migrating from v4:** the many `addParameter(...)` overloads collapsed into the builder.
+> **Migrating from v3:** the many `addParameter(...)` overloads collapsed into the builder.
 > `this.addParameter(1, TypeInteger.get(), "page")` becomes
-> `addParameter(Parameter.of(TypeInteger.get()).name("page").defaultValue(1))`.
+> `addParameter(Parameter.of(TypeInteger.get()).name("page").defaultValue(1))`. v4 already had the two
+> builder overloads, so a v4 caller needs no change.
 
 ## Types
 
@@ -225,7 +226,8 @@ named `"page"` and every parameter before it has a default value.
 > **Migrating from v4:** these methods moved off `Txt` and the argument order changed.
 > `Txt.titleizedPageTitle(title, pageCount, pageNum, ...)` is now
 > `CommandPaging.titleizedPageTitle(command, title, pageNum, pageCount)`. **`pageNum` and `pageCount`
-> are transposed**, and both are `int`, so a mechanical port compiles and silently reverses your page
+> are transposed**. The arity dropped from five to four and `command` moved to the front, so a blind
+> port will not compile, but a port that preserves v4's ordering will, and silently reverses your page
 > counter.
 
 ## Configuring the messages

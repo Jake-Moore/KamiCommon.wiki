@@ -19,8 +19,8 @@ building.
 - `PaginatedMenuLoader.loadMenu(section[, key][, layout])`
 - `OneClickMenuLoader.loadMenu(section[, key])`
 
-> **Migrating from v4:** the single `KamiMenuLoader` was replaced by one loader per menu type. Pick the
-> type you intend to use.
+> **Migrating from v3:** the single `KamiMenuLoader` was replaced by one loader per menu type. Pick the
+> type you intend to use. All three loaders were already in place in v4.
 
 ## A full example
 
@@ -61,7 +61,7 @@ icons.setMenuClick("exit", data -> data.getPlayer().closeInventory());
 |---|---|---|---|
 | `title` | String | falls back to `name`, then a space | format auto-detected |
 | `name` | String | none | fallback for `title` only |
-| `type` | String | none | an `InventoryType` name. Tried **first**; an invalid value logs a warning and falls through to rows |
+| `type` | String | none | an `InventoryType` name. Tried **first**, and only when the value is a string. An invalid value is ignored silently and `rows` is used |
 | `rows` | int | none | used when `type` is absent or invalid |
 | `row` | int | none | alias, checked after `rows` |
 | `filler` | section | default filler | a full icon section; its id is forced to `filler` |
@@ -104,9 +104,8 @@ The rest of an icon section is an item definition, identical to the one document
 Three behaviours worth repeating here, because menus are where they bite:
 
 - **A typo behaves differently depending on the form.** `material: DIMAOND` throws
-  `IllegalArgumentException`; `materials: [DIMAOND]` is silently dropped.
-- **`data` is ignored for multi-material icons**, so legacy variants cannot be expressed in a cycling
-  list.
+  `IllegalArgumentException`; `materials: [DIMAOND]` is dropped with a warning naming the config path.
+- **`data` applies to every entry** of a multi-material list.
 - **`hide-attributes` falls back to a global default of `true`** when absent, and the v4 spelling
   `hideAttributes` is no longer read at all, so an old config silently takes the global default.
 

@@ -2,8 +2,8 @@
 
 ## **⚠️ Usage ⚠️**
 Available in `spigot-utils` and its inheritors (`spigot-jar`).
-In v4 and earlier this was the "GUI system" in `com.kamikazejam.kamicommon.gui`; it is now
-`com.kamikazejam.kamicommon.menu`.
+In v3 this was the "GUI system" in `com.kamikazejam.kamicommon.gui`. It moved to
+`com.kamikazejam.kamicommon.menu` in v4.
 
 A menu belongs to **one player**, is built through a builder, and is opened with `open()`.
 
@@ -13,7 +13,7 @@ A menu belongs to **one player**, is built through a builder, and is opened with
 |---|---|
 | `SimpleMenu` | a fixed set of icons in a fixed size |
 | `PaginatedMenu` | a list of icons spread over pages, with next/previous controls |
-| `OneClickMenu` | allows exactly one click, then optionally closes |
+| `OneClickMenu` | allows exactly one click. Close it yourself from the handler if you want that |
 
 All three are `final`. Build them, do not extend them.
 
@@ -32,7 +32,8 @@ menu.open();
 ```
 
 `Builder.create(...)` takes a `MenuSize`, an `int` row count, or an `InventoryType`. The constructors
-take the same, plus a four-argument form if you want to supply your own `MenuEvents` and `MenuOptions`.
+take the same, plus `(MenuSize, MenuEvents<M>, MenuOptions<M>)` if you want to supply your own. That
+three-argument form exists only in the `MenuSize` flavour.
 
 ## PaginatedMenu
 
@@ -72,9 +73,9 @@ OneClickMenu menu = OneClickMenu.Builder.create(1)
 menu.open();
 ```
 
-`build` takes either a `MenuClick<OneClickMenu>` or a `MenuClickTransform<OneClickMenu>`. Reopening
-resets the used-click flag, so the menu is reusable. `oneClickOptions(...)` controls whether clicking the
-filler counts.
+`build` takes either a `MenuClick<OneClickMenu>` or a `MenuClickTransform<OneClickMenu>`. The no-arg
+`open()` resets the used-click flag, so the menu is reusable; `open(boolean)` and `reopenMenu(...)` do
+not. `oneClickOptions(...)` controls whether clicking the filler counts.
 
 ## The shared builder
 
@@ -99,8 +100,9 @@ modifyIcons(Consumer<IMenuIconsAccess<M>>)
 .titleReplacement("{player}", player.getName())
 ```
 
-> The plain `title(String)` and `title(MenuTitleProvider)` overloads are deprecated, and a bare lambda is
-> ambiguous between them. Cast to `(ComponentMenuTitleProvider)` if you hit that.
+> The plain `title(String)` and `title(MenuTitleProvider)` overloads are deprecated. A bare lambda is
+> ambiguous between `title(MenuTitleProvider)` and `title(ComponentMenuTitleProvider)`, whose functional
+> interfaces differ only in return type. Cast to `(ComponentMenuTitleProvider)` if you hit that.
 
 ## After building
 

@@ -50,9 +50,6 @@ unregisterDisableables(d);         unregisterDisableables();  // all
 `registerCommands` and `unregisterCommands` update the live command map, so changes take effect
 immediately rather than at the next restart.
 
-> **Migrating from v4:** these are all plural now. `registerListener` became `registerListeners`, and
-> likewise for tasks and disableables.
-
 ## Configuration
 
 `config.yml` is created and loaded for you as a `KamiConfig`:
@@ -94,8 +91,10 @@ registerFeature(new ScoreboardFeature());
 @Override public String getFeatureYmlPath() { return "com/myplugin/features"; }
 ```
 
-Both take instances and are varargs. **You must override the two path methods**: they return `null` by
-default and are dereferenced as non-null when a subsystem resolves its config. See
+Both take instances and are varargs. **You must override the two path methods.** They return `null` by
+default, and a subsystem resolving its config fails a null check naming the method you need to override.
+That failure is caught and logged by the subsystem manager rather than propagating, so the plugin still
+enables and the subsystem simply never runs. See
 [Subsystems](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Subsystems).
 
 > **Migrating from v4:** `KamiPlugin#getModule(Class)` was removed. Keep your own reference to the

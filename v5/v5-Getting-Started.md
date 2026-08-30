@@ -87,9 +87,9 @@ Only three shapes are published, and anything else is skipped by the release pip
 - `5.0.0-alpha.NN`, a pre-release, also from `maven-releases`
 - anything ending `-SNAPSHOT`, from `maven-snapshots`
 
-> ⚠️ **Do not use `spigot-jar` `5.0.0-alpha.37` through `5.0.0-alpha.39`.** Those three published
-> Gradle metadata declaring `org.gradle.jvm.version = 25`, so no Gradle consumer running a JDK below 25
-> can resolve them at all. Fixed in `alpha.40`; use that or later.
+If you are on a pre-release, use `5.0.0-alpha.40` or later. Earlier alphas declare a Java version above
+8 in their Gradle metadata, so a Gradle consumer on an older JDK may not be able to resolve them. See
+[Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions#alpha-versions).
 
 Sources and javadoc jars are published for every module, and the hosted javadoc is at
 [docs.jake-moore.dev/KamiCommon](https://docs.jake-moore.dev/KamiCommon/).

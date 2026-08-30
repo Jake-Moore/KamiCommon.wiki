@@ -33,7 +33,8 @@ new KamiConfig(this, file, null);
 
 `KamiConfigExt` is the same thing with extra helpers, and takes the same constructors.
 
-> ⚠️ **Migrating from v4:** the third argument used to be a `boolean addDefaults`. It is now a
+> ⚠️ **Migrating from v4:** v4 had two three-argument forms, one taking a `boolean addDefaults` and one
+> already taking a `Supplier<InputStream>`. If you passed a supplier, nothing changes. The boolean is now a
 > `@Nullable Supplier<InputStream>`, and "add defaults" now means "the supplier is not null".
 > `new KamiConfig(plugin, file, false)` becomes `new KamiConfig(plugin, file, null)`, and
 > `new KamiConfig(plugin, file, true)` becomes `new KamiConfig(plugin, file)`.
@@ -84,7 +85,7 @@ includes `KamiConfig`, `KamiConfigExt`, `KamiPlugin`, `AbstractSubsystem` and `S
 
 ```java
 config.registerConfigObserver(cfg -> {
-    // called now if the config is already loaded, and on every reload afterwards
+    // called immediately on registration, and on every reload afterwards
 });
 ```
 
@@ -105,18 +106,26 @@ public class Lang extends CachedConfig<KamiConfig> {
 ```
 
 > ⚠️ **Migrating from v4:** `registerObserver()` is now `register()`, and `loadConfig(T)` is now
-> `loadCache(T)`. `ICachedConfig` and `CachedModuleConfig` were removed; `CachedConfig` is a plain class
-> implementing `ConfigObserver`.
+> `loadCache(T)`. `ICachedConfig` and `CachedModuleConfig` were removed; `CachedConfig` is an abstract
+> class implementing `ConfigObserver`.
 
 ## Comment behaviour
 
-`defaultCommentsOverwrite` on `AbstractConfig` defaults to `true`, meaning comments in your bundled
-resource take priority over comments in the same section server-side. Set it to `false` to leave admin
-comments alone.
+`defaultCommentsOverwrite` on `AbstractConfig` defaults to `true`, meaning a comment already in the
+server-side file wins over the one in your bundled resource. Set it to `false` and the bundled comment
+takes priority instead.
+
+The flag is read while defaults are applied, which happens inside the constructor, so setting it on a
+config you already built only affects later `reload()` calls.
 
 ## Sequences
 
-Support for YAML sequences is early and **read-only**. Writing to a config containing sequences throws.
+Support for YAML sequences is early. Saving is unaffected, but **reading** a sequence whose entries are
+mappings through `get`, `getString` and friends throws `IllegalStateException`. Use
+`getConfigurationSequence` for those. Sequences of plain scalars read normally.
+
+Because defaults are applied in the constructor, building a config with defaults enabled over a file
+containing a sequence of mappings throws out of the constructor.
 
 ## Migrating a custom YAML handler
 
@@ -125,8 +134,9 @@ break quietly:
 
 - `AbstractYamlHandler` gained an **abstract `warn(String)`**, so every existing subclass stops
   compiling until it implements it.
-- `getFile()` became `getSource()`, returning a `ConfigSource` instead of a `File`, and `save(File)`
-  became `save(ConfigSource)`.
+- `AbstractConfig#getFile()` became `getSource()`, returning a `ConfigSource`, and
+  `MemorySectionMethods#save(File)` became `save(ConfigSource)`. Neither is on the handler itself; what
+  breaks a handler subclass is `newConfig`'s second parameter changing type, and the constructor arity.
 
 `loadConfig(boolean, Supplier)` is now `loadConfig()` with no arguments, the defaults supplier having
 moved to the constructor, and `getIS()` is gone. `loadConfig` also no longer calls `System.exit(0)` when
