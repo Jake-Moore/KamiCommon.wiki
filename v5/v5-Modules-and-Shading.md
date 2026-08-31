@@ -116,6 +116,11 @@ A shade configuration that unpacks nested jars, or that excludes `internal-libs/
 `IllegalStateException: internal-libs/adventure.jar is missing from this jar` on any pre-1.18.2 server.
 Shadow copies it through byte-identically by default; you only break this by going out of your way.
 
+Java cannot read a jar nested inside a jar, so on a pre-1.18.2 server the copy is extracted to
+`plugins/<plugin>/internal/adventure.jar` and loaded from there. The directory is the data folder of the
+plugin that owns the KamiCommon copy in use, so a server owner sees one such file per plugin that shades
+it. Nothing is extracted on 1.18.2 and above.
+
 You cannot import anything inside it. See
 [Adventure and Server Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Adventure-and-Server-Versions).
 

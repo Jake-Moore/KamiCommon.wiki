@@ -18,7 +18,7 @@ ItemStack stack = new ItemBuilder(XMaterial.DIAMOND_SWORD)
 
 ## The prototype
 
-v5 splits an `ItemBuilder` into an immutable **prototype** `ItemStack` and the changes you layer on top,
+v5 splits an `ItemBuilder` into a fixed **prototype** `ItemStack` and the changes you layer on top,
 a design borrowed from Paper's Data Component API. You always supply the prototype up front:
 
 ```java
@@ -29,6 +29,11 @@ new ItemBuilder(material)      // new in v5
 
 Those are the only three constructors. `build()` clones the prototype, applies your changes, and returns
 a fresh stack. It never mutates what you passed in.
+
+> ⚠️ **The prototype reference is final, the `ItemStack` behind it is not.** The constructor stores the
+> stack you pass without copying it, and `getPrototype()` hands back that same instance rather than a
+> copy. Anything done to it changes every item the builder produces from that point on. Treat it as
+> read-only, and call `getPrototype().clone()` when you need something you can modify.
 
 **The material cannot change after construction.** To switch it, copy your changes onto a new prototype:
 
@@ -49,6 +54,19 @@ You do not construct or inspect the change objects themselves. The vocabulary is
 
 `reset` and `remove` are different. `reset` forgets that you said anything; `remove` says "not this one",
 even if the prototype had it.
+
+## Glow
+
+`addGlow()` sets the glow patch, `removeGlow()` clears it, and `setGlow(boolean)` is the two as one
+call. `disableGlow()` is an alias of `removeGlow()`.
+
+> ⚠️ **`setGlow(false)` clears the patch, it does not force "no glow".** There is no patch value
+> meaning "suppress the prototype's glint", so an item whose prototype already carries enchantments
+> still glints afterwards.
+
+`hasGlow()` reports the effective value. With a patch set it returns the patch; with no patch it falls
+through to the prototype, which glints exactly when it carries at least one enchantment. `isAddGlow()`
+is an alias of it.
 
 ## Loading from config
 

@@ -37,6 +37,10 @@ On servers below 1.18.2, KamiCommon ships its own relocated Adventure inside a *
 `internal-libs/adventure.jar`, loaded through a child classloader whose parent is the plugin
 classloader.
 
+Java cannot read a jar nested inside a jar, so the copy is extracted before it is loaded. It lands at
+`plugins/<plugin>/internal/adventure.jar`, in the data folder of the plugin that owns the KamiCommon
+copy in use, which is where a server owner will find it. Nothing is extracted on 1.18.2 and above.
+
 **You cannot import it.** `com.kamikazejam.kamicommon.nms.text.kyori.*` will not compile, will not
 appear in autocomplete, and cannot be reached by reflection from your plugin's classloader. Java's
 classpath has no nested-jar support, so those bytes are not classpath entries at all.
@@ -99,5 +103,8 @@ If you shade KamiCommon into your own jar, two things must survive:
 
 - `/kc nmsversion` reports what the server said and what KamiCommon parsed it as
 - `/kc nmsproviders` reports which implementations resolved
+- `/kc texttest` asserts on what this server's tier actually emits for every `VersionedComponent`
+  operation, and prints a pass or fail line per case. See
+  [NmsAPI](https://github.com/Jake-Moore/KamiCommon/wiki/v5-NmsAPI#diagnostics)
 - `ShimLoader.leakedToParent()` must return `false`. `true` means the nested jar has been unpacked into
   loose classes somewhere in your build chain.

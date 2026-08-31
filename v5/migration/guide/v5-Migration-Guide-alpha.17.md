@@ -77,15 +77,15 @@ Efforts were made to keep the `ItemBuilder` class and its methods as close to ba
     - See the Javadoc class comment on `ItemBuilder` for recommendations on integrating with ItemsAdder
 - **REMOVED:** Type/Material/Base Mutability
     - REMOVED: `#setMaterial(Material)`, `#setMaterial(XMaterial)`, `#setType(XMaterial)`, and `#setBase(ItemStack)`
-        - The new prototype/patch model defines an immutable prototype `ItemStack` that cannot be changed
+        - The new prototype/patch model fixes the prototype `ItemStack` at construction, and offers no setter to point a builder at a different one
         - To change the `Material` of an `ItemBuilder`, you must create a new `ItemBuilder` instance with the desired `Material`
         - Helper functions exist to copy all patches into a new `ItemBuilder` instance:
             - `#cloneWithNewPrototype(...)` (overloads for `Material`, `XMaterial`, and `ItemStack`)
             - Returns a **new** instance of `ItemBuilder` with the same patches applied to the new prototype
 - **REFACTORED:** `#getBase()` → `#getPrototype()`
     - The base `ItemStack` is now referred to as the prototype `ItemStack`
-    - The prototype `ItemStack` is immutable and cannot be changed after creation
-    - It was also refactored into a final and **non-null** `ItemStack`
+    - The prototype field is final and **non-null**, so which `ItemStack` a builder uses cannot change after construction
+    - The `ItemStack` itself is not copied. `#getPrototype()` returns the builder's own instance, so mutating it changes every item that builder produces. Treat it as read-only, or call `#getPrototype().clone()`
 - **REFACTORED:** `short getDamage()` → `int getDamage()`
     - The `ItemBuilder` damage value no longer refers to the pre-1.13 data value which was removed in the flattening
     - The damage value now refers to the actual durability damage of the item (i.e. the 1.13+ `Damageable` interface value)
@@ -108,7 +108,7 @@ Efforts were made to keep the `ItemBuilder` class and its methods as close to ba
 - **REFACTORED:** `#addGlow(boolean glow)` → `#setGlow(boolean glow)`
     - Renamed to to better reflect behavior, the `#addGlow()` method has no params, while this one does
 - **REMOVED:** Method `#loadTypes(ConfigurationSection)`
-    - This internal method was removed completely, due to the prototype/patch model having an immutable prototype
+    - This internal method was removed completely, as the prototype/patch model gives a builder no way to change which prototype it uses
     - Use the new `ItemTypeLoader` class to load item types from configuration sections instead
     - If mutation of the prototype is needed, use the `#cloneWithNewPrototype(...)` methods to create a new instance with the desired prototype
 - **REFACTORED:** `#addEnchant(XEnchantment, int)` → `#setEnchantment(XEnchantment, int)`
@@ -156,7 +156,7 @@ The `MenuIconModifier` interface has been updated to use the new `ItemBuilder` c
 - **REFACTORED:** Interface `StaticIconModifier`
     - `void modify(IBuilder)` → `ItemBuilder modify(ItemBuilder)`
 
-This change is to facilitate the use of the new prototype/patch model in `ItemBuilder`, where the prototype is immutable and cannot be changed after creation.  
+This change is to facilitate the use of the new prototype/patch model in `ItemBuilder`, where a builder's prototype is fixed at construction.  
 Before, the interface only allowed changing patches on the existing `ItemBuilder`, but now you can return a completely new `ItemBuilder` instance with a different prototype if needed.
 
 

@@ -183,6 +183,15 @@ icons.setMenuClick("buy", data -> {
 
 Every `add*` has an overload taking a `String` id so you can remove it again later.
 
+`MenuOptions` also carries the drag toggles, and **both default to `true`**, so a player cannot drag
+items anywhere while the menu is open until one of them is turned off:
+
+- `cancelDragEvent` cancels drags that touch at least one menu slot
+- `cancelPlayerDragEvent` cancels drags confined to the player's own inventory
+
+A drag touching any menu slot is judged by `cancelDragEvent` alone; `cancelPlayerDragEvent` never
+applies to it.
+
 > **Migrating from v4:** the `MenuEventsModification` and `MenuOptionsModification` interfaces were
 > removed in favour of plain `Consumer`s, so a v4 lambda still works but the type name is gone.
 

@@ -53,6 +53,30 @@ msg.serializeJson();                 // use this to store or transport a compone
 `serializeJson()` and `fromJson(String)` are the pair to use for persistence or for sending a component
 between services. `plainText()` is deprecated in favour of `serializePlainText()`.
 
+## Item hovers
+
+`hoverItem(ItemStack)` is the item form of `hover(VersionedComponent)`. The hover shows the item with
+its name, lore and enchantments as a player would see them in an inventory. A component carries one
+hover, so the two methods replace each other.
+
+```java
+VersionedComponent line = s.fromMiniMessage("<yellow>[Kit icon]").hoverItem(icon);
+```
+
+Air throws `IllegalArgumentException`, because there is no item to show.
+
+> ⚠️ `hoverItem` requires **1.16.5 or older, or 1.18.2 or newer**. On **1.17 through 1.18.1** it throws
+> `UnsupportedOperationException` naming the server version, rather than silently attaching nothing.
+> Those two versions have neither the item NBT this library reads below 1.18.2 nor an Adventure of
+> their own.
+
+> ⚠️ **On 1.8 through 1.12 the hover loses the item's `Damage` value.** An item hover carries an id, a
+> count and a `tag` compound, and on those versions a variant or a durability lives in a top-level
+> `Damage` field, outside `tag`, with nowhere to go. Red wool therefore hovers as white wool and a worn
+> pickaxe as an undamaged one. Name, lore and enchantments are inside `tag` and survive. From 1.13 the
+> variant is part of the id and durability moved into `tag`, so nothing is lost. This is the shape of an
+> item hover itself, not a limit of this library.
+
 ## Placeholders, and the one that is safe
 
 `TextPlaceholder` fills a `<tag>` in a MiniMessage string. There are three kinds and the difference
@@ -83,6 +107,10 @@ VersionedComponent msg = s.fromMiniMessage(
 
 > `COPY_TO_CLIPBOARD` requires **1.16 or newer**. Below that it throws `UnsupportedOperationException`
 > naming the server version, rather than silently dropping the click.
+
+Hovers and clicks reach the client on every supported version. Below 1.18.2 a component is serialized
+and handed to the bungee-chat the server itself ships, which reads the `hoverEvent` and `clickEvent` key
+names, so those are the names KamiCommon emits on those tiers.
 
 `TextDecoration`: `BOLD`, `ITALIC`, `UNDERLINED`, `STRIKETHROUGH`, `OBFUSCATED`.
 

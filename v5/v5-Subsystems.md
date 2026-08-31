@@ -128,6 +128,11 @@ the next restart.
 
 `features.yml` is the same file for features, minus the enable toggle.
 
+**Spaces in a subsystem name become underscores in its config key.** A module named `My Module` is
+configured under `modules.My_Module`, and a feature named `My Feature` under `features.My_Feature`. The
+name itself is unchanged; only the key is normalised, and every reader of it normalises the same way, so
+`enabled`, `modulePrefix` and `featurePrefix` all sit under one spelling.
+
 ## Supplemental configs
 
 A subsystem can own further configs with defaults from its own resources:

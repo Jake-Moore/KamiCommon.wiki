@@ -80,6 +80,23 @@ Trailing non-numeric components are tolerated, because Paper 26.x reports its ve
 - `/kc nmsversion` reports the detected version and its formatted integer
 - `/kc nmsproviders` reports which implementation resolved for each capability
 - `/kc nmstest` runs the checks that need a player
+- `/kc texttest` asserts on what `VersionedComponent` emits on this server
+
+`/kc texttest` covers the whole `VersionedComponent` surface: the factories, the serializers, hovers,
+clicks, decorations, `append`, the `ItemMeta` round trip, `createInventory` and hex colours. Each case
+builds a component, takes the form this server's tier actually sends, and asserts on the structural
+shape the receiving end reads rather than on payload text appearing somewhere.
+
+From the console it writes one `[texttest] PASS <case>` or `[texttest] FAIL <case>: <reason>` line per
+case, and closes with a `[texttest] RESULT:` line carrying the counts, the server version and the tier
+that handled it. Failures are logged at `SEVERE`, so a script can drive the command across a version
+matrix and read the outcome back. Expectations are keyed on the implementation class the server
+dispatched to, and a tier with no declared expectations is reported as a failure rather than skipped.
+
+Run by a player, it also sends the same components to that player, for the one question a wire
+assertion cannot answer, which is whether the client draws them. Cases that cannot apply on the running
+version, such as `COPY_TO_CLIPBOARD` below 1.16 and `hoverItem` on 1.17 through 1.18.1, are named as
+unavailable instead of sent.
 
 ## What is public API
 
