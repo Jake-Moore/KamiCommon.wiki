@@ -198,8 +198,11 @@ See [KamiCommand](https://github.com/Jake-Moore/KamiCommon/wiki/v5-KamiCommand).
 
 ## Java 8 floor
 
-- **CHANGED:** every module now compiles to Java 8 and publishes `org.gradle.jvm.version = 8`, where they
-  previously declared 17. `com.kamikazejam.kamicommon.database` is the single exception, at Java 11
+- **CHANGED:** every module now compiles to Java 8 and publishes `org.gradle.jvm.version = 8`. What each
+  declared before that differs by module: `shared-utils`, `shared-jar`, `standalone-utils` and
+  `standalone-jar` declared 17, while `spigot-utils` and `spigot-jar` declared 21 up to `alpha.36` and 25
+  from `alpha.37`. `com.kamikazejam.kamicommon.database` is the single exception, at Java 11. See
+  [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions) for the full table
 
 > ⚠️ **Do not use `spigot-jar` `5.0.0-alpha.37` through `alpha.39`.** They publish
 > `org.gradle.jvm.version = 25`, so no Gradle consumer running a JDK below 25 can resolve them. Use
