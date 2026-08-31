@@ -95,7 +95,7 @@ dispatched to, and a tier with no declared expectations is reported as a failure
 
 Run by a player, it also sends the same components to that player, for the one question a wire
 assertion cannot answer, which is whether the client draws them. Cases that cannot apply on the running
-version, such as `COPY_TO_CLIPBOARD` below 1.16 and `hoverItem` on 1.17 through 1.18.1, are named as
+version, such as `COPY_TO_CLIPBOARD` below 1.16, are named as
 unavailable instead of sent.
 
 ## What is public API

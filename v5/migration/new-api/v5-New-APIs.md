@@ -223,10 +223,9 @@ The largest addition in v5. `VersionedComponent` works identically on every serv
   `fromLegacySection`, `fromJson`
 - **ADDED:** `VersionedComponent` with `sendTo(...)`, `append`, `click`, `hover`, `hoverItem`,
   `decorate`, `createInventory`, and five `serialize*` methods
-    - `hoverItem(ItemStack)` shows an item on hover, with its name, lore and enchantments. It requires
-      1.16.5 or older, or 1.18.2 or newer, and throws `UnsupportedOperationException` on 1.17 through
-      1.18.1. On 1.8 through 1.12 the item's `Damage` value is not carried, so a variant or a damaged
-      item hovers as its base form
+    - `hoverItem(ItemStack)` shows an item on hover, with its name, lore and enchantments, on every
+      supported version. On 1.8 through 1.12 the item's `Damage` value is not carried, so a variant or a
+      damaged item hovers as its base form
 - **ADDED:** `TextPlaceholder.literal / miniMessage / component`. `literal` is the escape-safe form for
   user input
 - **ADDED:** `ClickAction`, `TextDecoration`

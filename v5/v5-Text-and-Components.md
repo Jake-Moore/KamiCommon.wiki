@@ -65,11 +65,6 @@ VersionedComponent line = s.fromMiniMessage("<yellow>[Kit icon]").hoverItem(icon
 
 Air throws `IllegalArgumentException`, because there is no item to show.
 
-> ⚠️ `hoverItem` requires **1.16.5 or older, or 1.18.2 or newer**. On **1.17 through 1.18.1** it throws
-> `UnsupportedOperationException` naming the server version, rather than silently attaching nothing.
-> Those two versions have neither the item NBT this library reads below 1.18.2 nor an Adventure of
-> their own.
-
 > ⚠️ **On 1.8 through 1.12 the hover loses the item's `Damage` value.** An item hover carries an id, a
 > count and a `tag` compound, and on those versions a variant or a durability lives in a top-level
 > `Damage` field, outside `tag`, with nowhere to go. Red wool therefore hovers as white wool and a worn
