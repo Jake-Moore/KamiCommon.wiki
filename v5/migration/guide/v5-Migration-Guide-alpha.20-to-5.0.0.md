@@ -198,11 +198,19 @@ See [KamiCommand](https://github.com/Jake-Moore/KamiCommon/wiki/v5-KamiCommand).
 
 ## Java 8 floor
 
-- **CHANGED:** every module now compiles to Java 8 and publishes `org.gradle.jvm.version = 8`. What each
-  declared before that differs by module: `shared-utils`, `shared-jar`, `standalone-utils` and
-  `standalone-jar` declared 17, while `spigot-utils` and `spigot-jar` declared 21 up to `alpha.36` and 25
-  from `alpha.37`. `com.kamikazejam.kamicommon.database` is the single exception, at Java 11. See
-  [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions) for the full table
+- **CHANGED:** every module now compiles to Java 8 and publishes `org.gradle.jvm.version = 8`, from
+  `alpha.40` onward. What each declared before that differs by module:
+
+  | module | up to `alpha.36` | `alpha.37` to `alpha.39` |
+  |---|---|---|
+  | `spigot-jar` | 21 | 25 |
+  | `spigot-utils` | 21 | 21 |
+  | `shared-utils`, `shared-jar`, `standalone-utils`, `standalone-jar` | 17 | 17 |
+
+  So a consumer of `spigot-utils` or `spigot-jar`, which is what a Spigot plugin declares, needed a JDK
+  21 to resolve any alpha before `alpha.40`. `com.kamikazejam.kamicommon.database` is the single
+  exception in the current release, at Java 11. See
+  [Java Versions](https://github.com/Jake-Moore/KamiCommon/wiki/v5-Java-Versions) for more
 
 > ⚠️ **Do not use `spigot-jar` `5.0.0-alpha.37` through `alpha.39`.** They publish
 > `org.gradle.jvm.version = 25`, so no Gradle consumer running a JDK below 25 can resolve them. Use
