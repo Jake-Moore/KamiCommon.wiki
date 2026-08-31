@@ -114,12 +114,16 @@ names, so those are the names KamiCommon emits on those tiers.
 
 `TextDecoration`: `BOLD`, `ITALIC`, `UNDERLINED`, `STRIKETHROUGH`, `OBFUSCATED`.
 
-The decoration you will actually reach for is turning italics **off**, because Minecraft italicises
-custom item names and lore automatically:
+Minecraft italicises custom item names and lore by default. **KamiCommon suppresses that for you**, so
+an item name written through `VersionedComponentUtil` renders upright on every supported version
+without any decoration call. Ask for italics explicitly if you want them:
 
 ```java
-s.fromMiniMessage("<light_purple>Daily Crate").decorate(TextDecoration.ITALIC, false);
+s.fromMiniMessage("<light_purple>Daily Crate").decorate(TextDecoration.ITALIC, true);
 ```
+
+Only the unset case is suppressed, so an explicit `true` is honoured and an explicit `false` is
+harmless.
 
 ## Item names and lore
 
@@ -127,8 +131,7 @@ s.fromMiniMessage("<light_purple>Daily Crate").decorate(TextDecoration.ITALIC, f
 
 ```java
 ItemMeta meta = stack.getItemMeta();
-VersionedComponentUtil.setDisplayName(meta, s.fromMiniMessage("<gold>Excavator")
-        .decorate(TextDecoration.ITALIC, false));
+VersionedComponentUtil.setDisplayName(meta, s.fromMiniMessage("<gold>Excavator"));
 VersionedComponentUtil.setLore(meta, List.of(
         s.fromMiniMessage("<gray>Right-click to dig")));
 VersionedComponentUtil.addLoreLine(meta, s.fromMiniMessage("<dark_gray>Legendary"));

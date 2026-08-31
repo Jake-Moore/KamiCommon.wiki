@@ -30,7 +30,7 @@ cast it. Migration by what you were doing with it:
 |---|---|
 | serialize or store a component | `serializeJson()` and `fromJson(String)` |
 | attach a click or hover | `VersionedComponent#click(ClickAction, String)`, `#hover(VersionedComponent)` |
-| turn italics off before `ItemMeta` | `#decorate(TextDecoration.ITALIC, false)` |
+| turn italics off before `ItemMeta` | nothing, item text is written upright for you |
 | build a `TagResolver` at the call site | `fromMiniMessage(String, TextPlaceholder...)` |
 | get the server's real Adventure component | `instanceof ModernVersionedComponent` then `asNativeComponent()` |
 
